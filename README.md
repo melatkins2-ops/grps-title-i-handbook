@@ -6,18 +6,13 @@ The reimagined GRPS Title I Handbook: how Title I works at Grand Rapids Public S
 
 ## What's here
 
-- `index.html`: the whole site (Home, My school, Calendar, Forms, Guides)
+- `index.html`: the whole site (Home, My school, Calendar, Forms, Guides, On-Site Review)
 - `hero.jpg`, `grps-logo.png`: images
 - `CI_Calendar_High_Level.pdf`, `GRPS_CI_Calendar_by_Level.docx`: the continuous improvement calendar files linked from the Calendar page
 
-## What is not here, on purpose
+## Good to know
 
-This site is public: anyone with the link can open it. The Title I team's working tools stay in a private version for the team only:
-
-- staff names in the Activity Logs
-- school reviews, fix lists and the "Money follows need" roll-up
-- school readiness (which documents each school is missing)
-- On-Site Review preparation and study guides
+This site is public: anyone with the link can open it. It includes each school's review and fix list, school readiness, the "Money follows need" roll-up and On-Site Review preparation. Staff names never appear here: the Activity Logs list of names, the weekly log counts, annual meeting marks and team rosters live only in the Title I team's private version, so on this site those parts show a note or save in your own browser only.
 
 Links to Google Drive files still require a GRPS sign-in.
 

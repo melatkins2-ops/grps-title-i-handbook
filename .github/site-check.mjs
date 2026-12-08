@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 
 
 const BASE = process.env.SITE_URL || 'http://localhost:8000/';
-const pages = ['', '#school', '#school/bethany', '#calendar', '#forms', '#guides', '#about', '#pay', '#spend', '#scholars', '#families', '#staff', '#changes', '#processes'];
+const pages = ['', '#school', '#school/bethany', '#calendar', '#forms', '#guides', '#about', '#pay', '#spend', '#scholars', '#families', '#staff', '#changes', '#processes', '#school/kent-hills-elementary', '#school/sibley-elementary', '#review', '#study', '#schools', '#district', '#logs'];
 const widths = [1366, 390];
 const problems = [];
 
