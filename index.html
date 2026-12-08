@@ -247,6 +247,18 @@ h3{font-size:20px}
 .frow a.open{font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .frow a.open::after{content:" ↗";color:var(--orange)}
 @media(max-width:700px){.frow{grid-template-columns:1fr}}
+.agcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:12px}
+.aghd{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.aghd h4{margin:0;font-size:21px;line-height:1.25}.agmeta{color:var(--soft);font-size:14.5px;margin-top:4px;line-height:1.5}
+.agcard .btn{white-space:nowrap}.agst{display:block;color:var(--green);font-weight:600;font-size:13.5px;margin-top:6px;text-align:right}
+.agpur{margin:14px 0 6px;font-size:15.5px;line-height:1.5}.agpur b{font-weight:700}
+.agrow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.agtm{font-weight:700;color:var(--blue);font-size:15.5px}.agti{font-weight:700;font-size:16px}.agds{color:var(--soft);font-size:14.5px;line-height:1.5;margin-top:2px}
+.agdisc{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--orange) 16%,transparent);color:light-dark(#8a3b0b,#f6b98c);margin-right:7px;vertical-align:1px}
+.agfoot{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 8px}
+.agchip{display:inline-block;font-size:13.5px;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--ink)}.agchip b{font-weight:700}
+.agsave{margin-top:10px;font-size:14px;color:var(--soft)}.agsave b{color:var(--ink)}
+@media(max-width:600px){.agcard{padding:18px 16px}.agrow{grid-template-columns:48px minmax(0,1fr);gap:10px}.agst{text-align:left}}
 .copybox{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:10px;font-size:15px;white-space:pre-wrap}
 </style>
 <section class="view" id="v-forms" aria-labelledby="h-forms">
@@ -263,35 +275,7 @@ h3{font-size:20px}
     <h3 style="margin:42px 0 4px;font-size:22px;color:var(--blue)">Sample agendas for Title I family events</h3>
     <p style="color:var(--soft);margin:0;max-width:75ch">Copy one, paste it into your agenda, and fill in the brackets. MDE counts an agenda as evidence only when it names the topic and the discussion, so keep those lines. Remember the pre-authorization form for food and supplies ($5 a person under 1 hour, $15 for 1 hour or more).</p>
     <div class="seg" id="agTabs" role="group" aria-label="Sample agenda" style="margin-top:16px"><button type="button" data-a="night" aria-pressed="true">Family learning night</button><button type="button" data-a="input" aria-pressed="false">Family input meeting</button></div>
-    <div class="copybox" id="agenda">[School name] · Title I Family Learning Night
-Reading together at home: grades K–2
-[Date] · [Start]–[End] (60 minutes) · [Room]
-Hosted by: [principal], [Title I staff], [family engagement staff]
-
-PURPOSE
-Families leave with two reading routines to use at home, tied to our Title I plan goal: [paste the goal from your plan].
-
-AGENDA
-5:30  Welcome, sign-in, dinner (15 min)
-      Name tags; interpretation and childcare start
-5:45  Why reading at home matters (10 min)
-      Where our scholars are now, in plain language; how Title I supports them
-5:55  Learn it, try it: two routines (20 min)
-      Discussion: sounding out words together; asking questions while reading
-6:15  Practice with your scholar (10 min)
-      Families practice with take-home books; staff coach at each table
-6:25  Your voice in our Title I program (5 min)
-      Discussion: What helps your family most? What should we offer next?
-6:30  Event evaluation and take-home kits
-
-TAKE-HOME
-Leveled books, routine cards in [languages], how to reach your scholar's teacher
-
-SUPPORTS
-Interpretation in: [languages] · Childcare: [yes/no] · Transportation help: [yes/no]
-
-AFTER THE EVENT, SAVE TO 03 FAMILY ENGAGEMENT
-Agenda, sign-in sheet, evaluation results, materials, photos without scholar names</div>
+    <div class="agcard" id="agenda" aria-live="polite"></div>
     <template id="agNight">[School name] · Title I Family Learning Night
 Reading together at home: grades K–2
 [Date] · [Start]–[End] (60 minutes) · [Room]
@@ -345,7 +329,6 @@ Interpretation in: [languages] · Childcare: [yes/no] · Light refreshments with
 
 AFTER THE MEETING, SAVE TO 03 FAMILY ENGAGEMENT
 Agenda, sign-in sheet, notes with each change families asked for, evaluation results, revised compact and plan</template>
-    <p><button class="btn" id="copyAgenda" type="button">Copy agenda</button> <span id="copied" role="status" style="color:var(--green);font-weight:600"></span></p>
   </div>
 </section>
 
@@ -861,8 +844,22 @@ const forms=[['Family events',[['Pre-authorization form','Before any family even
 ['Families and compacts',[['Parent and family engagement plan template','MDE template, updated 7/25/19','https://www.michigan.gov/mde/-/media/Project/Websites/mde/OES/Current-Topics/Regional-OSR-Materials/Parent_and_Family_Engagement_Plan_Template.docx'],['Example school-parent compacts','From the MASFPS principals series',F+'1Dv_00IywiccrCEyhushsBYKuKwgy-Sa7'],['Michigan family engagement framework','Background and tools',F+'1z5lOIV-y4uqJNNyXeWPnCbKnifKUS05T'],['School-parent compact template','Editable, from Title I NOW',TN+'GRPS_School_Parent_Compact_English_Customizable.docx'],['School-parent compact template (Spanish)','Editable, from Title I NOW',TN+'GRPS_School_Parent_Compact_Spanish_Customizable.docx']]],
 ['Review',[['MDE On-Site Review materials','Study guides and compliance plan forms','https://www.michigan.gov/mde/services/school-performance-supports/educational-supports/current-topics/regional-on-site-review-materials'],['Title I overview video','For new staff and principals',DF+'11q05JS21Qo3cVjAu0cDzuc2AeNTCOR9i/view'],['Monitoring readiness checklist','From Title I NOW',TN+'GRPS_Title_I_Monitoring_Readiness_Checklist.docx'],['Monitoring readiness workbook','From Title I NOW',TN+'GRPS_Title_I_Monitoring_Readiness_Workbook.docx'],['Monitoring evidence examples','From Title I NOW',TN+'GRPS_Monitoring_Evidence_Examples_English_Customizable.docx'],['Program evaluation examples','From Title I NOW',TN+'GRPS_Program_Evaluation_Examples_English_Customizable.docx'],['Private school consultation checklist','2026–27, from Title I NOW',TN+'GRPS_Private_School_Consultation_Checklist_2026-27.docx']]]];
 $('#formGroups').innerHTML=forms.map(g=>`<div class="fgroup"><h3>${g[0]}</h3>${g[1].map(f=>`<div class="frow"><b>${f[0]}</b><span>${f[1]}</span><a class="open" href="${f[2]}">Open</a></div>`).join('')}</div>`).join('');
-$('#agTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#agTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#agenda').textContent=document.getElementById(b.dataset.a=='night'?'agNight':'agInput').content.textContent;$('#copied').textContent=''});
-$('#copyAgenda').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#agenda').textContent);$('#copied').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('#agenda'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copied').textContent='Selected. Press Ctrl+C or ⌘C.'}});
+let agTxt='';
+function agRender(t){agTxt=t;const L=t.split('\n');const hd=[];let k=0;while(k<L.length&&L[k].trim())hd.push(L[k++]);
+ const sec={};let cur=null;for(;k<L.length;k++){const l=L[k];if(!l.trim())continue;if(/^[A-Z0-9 ,'’-]{4,}$/.test(l.trim())&&!/[a-z]/.test(l)){cur=l.trim();sec[cur]=[];continue}if(cur)sec[cur].push(l)}
+ const t0=hd[0]||'',title=t0.includes(' · ')?t0.split(' · ').slice(1).join(' · '):t0,school=t0.includes(' · ')?t0.split(' · ')[0]:'';
+ const rows=[];(sec['AGENDA']||[]).forEach(l=>{const m=l.match(/^(\d{1,2}:\d{2}|\d+\.)\s+(.*?)(?:\s*\((\d+ min)\))?\s*$/);if(m&&!/^\s/.test(l)){rows.push({tm:m[1],ti:m[2],dur:m[3]||'',d:[]})}else if(rows.length)rows[rows.length-1].d.push(l.trim())});
+ const detail=r=>{const parts=[];if(r.dur)parts.push(r.dur);let html=esc(parts.join(''));r.d.forEach(x=>{const dm=x.match(/^Discussion:\s*(.*)$/);if(dm)html+=(html?'<br>':'')+`<span class="agdisc">Discussion</span>${esc(dm[1])}`;else html+=(html?' · ':'')+esc(x)});return html};
+ const chips=[];(sec['SUPPORTS']||[]).join(' · ').split(' · ').forEach(x=>{if(x.trim()){const c=x.indexOf(':');chips.push(c>0?`<span class="agchip"><b>${esc(x.slice(0,c))}:</b>${esc(x.slice(c+1))}</span>`:`<span class="agchip">${esc(x)}</span>`)}});
+ const take=sec['TAKE-HOME'],saveK=Object.keys(sec).find(x=>x.startsWith('AFTER'));
+ $('#agenda').innerHTML=`<div class="aghd"><div><h4>${esc(title)}</h4><div class="agmeta">${[school,hd[1]].filter(Boolean).map(esc).join(' · ')}<br>${esc(hd[2]||'')}${hd[3]?'<br>'+esc(hd[3]):''}</div></div><div><button class="btn" type="button" data-copy>Copy agenda</button><span class="agst" role="status"></span></div></div>
+ ${sec['PURPOSE']?`<p class="agpur"><b>Purpose:</b> ${esc(sec['PURPOSE'].join(' '))}</p>`:''}
+ ${rows.map(r=>`<div class="agrow"><span class="agtm">${esc(r.tm)}</span><div><div class="agti">${esc(r.ti)}</div><div class="agds">${detail(r)}</div></div></div>`).join('')}
+ <div class="agfoot">${take?`<span class="agchip"><b>Take-home:</b> ${esc(take.join(' '))}</span>`:''}${chips.join('')}</div>
+ ${saveK?`<div class="agsave"><b>${esc(saveK.charAt(0)+saveK.slice(1).toLowerCase().replace('03 family engagement','03 Family Engagement'))}:</b> ${esc(sec[saveK].join(' '))}</div>`:''}`}
+setTimeout(()=>agRender(document.getElementById('agNight').content.textContent),0);
+$('#agTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#agTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));agRender(document.getElementById(b.dataset.a=='night'?'agNight':'agInput').content.textContent)});
+$('#agenda').addEventListener('click',async e=>{if(!e.target.closest('[data-copy]'))return;const st=$('#agenda .agst');try{await navigator.clipboard.writeText(agTxt);st.textContent='Copied'}catch(_){const ta=document.createElement('textarea');ta.value=agTxt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();st.textContent=ok?'Copied':'Copy didn\'t work here. Select the text in your browser and copy it.'}});
 
 const ch=[['The law is ESSA','The 2023 handbook said "Every Scholar Succeeds Act" and cited NCLB sections. It\'s the Every Student Succeeds Act; "scholar" stays our word everywhere else.'],['Annual meeting by October 15','Set by MDE\'s current School Study Guide.'],['Food rates for family events','$5 a person for meetings under 1 hour; $15 for 1 hour or more.'],['"Highly qualified" is gone','Teachers meet state certification and licensure; families are told after 4 consecutive weeks with a teacher who doesn\'t.'],['31a and 41 moved into Section 22b','For FY27. Forms titled "31a" will be updated after the district crosswalk.'],['NexSys and GEMS','MEGS+ is now NexSys. Review files go to GEMS as Word, Excel or PDF.'],['CNA aligned to MICIP','GRPS schools complete a CNA and Title I plan aligned to the district MICIP plan.'],['Federal funding is uncertain','The House FY27 proposal would cut Title I-A about 10%. GRPS is planning scenarios and keeping current rules.']];
 $('#changes').innerHTML=ch.map(c=>`<div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)"><b style="font-size:17.5px">${c[0]}</b><span style="color:var(--soft)">${c[1]}</span></div>`).join('');
