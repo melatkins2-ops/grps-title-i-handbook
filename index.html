@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title I at GRPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a colleague who knows Title I cold; short, warm, direct.
+   IDEA: an open field guide, not a binder of boxes: type, rules and white space carry the structure.
+   PICTURE: GRPS scholars up top; a "money follows the need" line diagram for each school.
+   COLOUR and TYPE: white ground, GRPS blue type and lines, orange only for action, yellow for the flame; Roboto Condensed headings, Roboto body.
+   LAYOUT: full-bleed photo hero, then open lists separated by hairlines; a forms rail that is always one click away. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#16202a,#e8edf2);--soft:light-dark(#525b64,#a9b3bd);--line:light-dark(#e3e8ed,#25303a);--tint:light-dark(#f3f7fa,#141c24);--blue:light-dark(#005596,#7ab8ec);--orange:#f47b20;--ochre:light-dark(#9a4a0c,#ffb27a);--red:light-dark(#b42318,#ff8f85);--green:light-dark(#1d7a3c,#7fd39b);--yellow:#eeb211}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Helvetica Neue",Helvetica,Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Helvetica Neue LT Std","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}button{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.chkl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:8px}.chkl button{font:inherit;font-size:14px;font-weight:600;color:var(--blue,#005696);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}.chkl button:hover,.chkl button:focus-visible{color:var(--orange)}.sdoc.flash{animation:sflash 2.4s ease-out}@keyframes sflash{0%,40%{background:light-dark(#FDEFD9,#4a3218);box-shadow:0 0 0 6px light-dark(#FDEFD9,#4a3218)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:80px}
+.logo{flex:none;display:block;line-height:0;padding:6px 0}.logo img{height:66px;width:auto;background:#fff;border-radius:6px}
+:root[data-theme=dark] .logo img{padding:4px 8px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{padding:4px 8px}}
+.brand{border-left:1px solid var(--line);padding-left:16px;font:700 18px "Roboto Condensed",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav a{padding:10px 12px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+.nav a[aria-current=page]{border-bottom-color:var(--orange);color:var(--blue)}
+.preauth{background:var(--orange);color:#1b1006!important;border-radius:999px;padding:0 18px!important;font-weight:700!important;margin-left:8px;border:0!important;white-space:nowrap}
+.stripe{display:flex;height:4px}.stripe i{display:block}
+@media(max-width:1000px){.top .wrap{flex-wrap:wrap;gap:6px 14px;padding-top:8px}.nav{margin-left:0;width:100%;overflow-x:auto;padding-bottom:4px}.nav a{flex:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a href="#home" class="logo"><img src="grps-logo.png" alt="GRPS My Choice, Grand Rapids Public Schools" width="96" height="55"></a>
+    <a class="brand" href="#home">Title I at GRPS</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#school">My school</a><a href="#calendar">Calendar</a><a href="#forms">Forms</a><a href="#guides">Guides</a>
+      <a class="preauth" href="https://docs.google.com/forms/d/1D1gGilTIATtMA7F8U-Buf_5du6n2YeFqsGOB2m2NAk8/viewform">Pre-authorization form</a>
+    </nav>
+  </div>
+  <div class="stripe" aria-hidden="true"><i style="flex:3;background:#005596"></i><i style="flex:2;background:#f47b20"></i><i style="flex:1;background:#eeb211"></i></div>
+</header>
+
+<style>
+.view{display:none}.view.on{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page{padding:44px 0 72px}
+.eyebrow{font-size:14px;color:var(--soft);margin-bottom:10px}.eyebrow a{text-decoration:none}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(24px,2.8vw,32px);margin:56px 0 8px}
+h3{font-size:20px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin:12px 0 0}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.row{display:grid;gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;min-height:44px}
+.more::after{content:"→";transition:transform .15s}.more:hover::after{transform:translateX(4px)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px;flex:none}
+.d-red{background:var(--red)}.d-or{background:var(--orange)}.d-gr{background:var(--green)}.d-gy{background:#9aa4ad}
+.src{font-size:13.5px;color:var(--soft);margin-top:48px;padding-top:14px;border-top:1px solid var(--line);max-width:90ch}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--blue);color:var(--blue);background:none;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--orange);border-color:var(--orange);color:#1b1006}
+</style>
+<main>
+
+<!-- HOME -->
+<style>
+.hero{position:relative;min-height:clamp(380px,52vh,540px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#123}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,38,74,.92) 0%,rgba(0,45,85,.78) 38%,rgba(0,45,85,.15) 70%,rgba(0,45,85,0) 100%),linear-gradient(180deg,rgba(0,30,60,0) 55%,rgba(0,30,60,.45) 100%)}
+@media(max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(0,38,74,.35) 0%,rgba(0,38,74,.92) 62%)}}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:38px}
+.hero h1{color:#fff;font-size:clamp(38px,5.4vw,64px);max-width:15ch}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:52ch;margin:12px 0 22px;opacity:.95}
+.find{position:relative;max-width:640px}
+.find input{width:100%;height:58px;border-radius:999px;border:0;padding:0 24px 0 52px;font:17px Roboto,sans-serif;color:#16202a;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.find svg{position:absolute;left:20px;top:19px}
+.hits{position:absolute;left:0;right:0;top:64px;background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);overflow:hidden;display:none;z-index:3}
+.hits a{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.hits a:hover,.hits a:focus{background:var(--tint)}.hits small{color:var(--soft)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.quick a{display:flex;gap:14px;align-items:center;padding:22px 20px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);min-height:88px}
+.quick a:first-child{padding-left:0}.quick a:last-child{border-right:0}
+.quick b{display:block;font-size:16px}.quick span{font-size:13.5px;color:var(--soft)}
+.quick svg{flex:none}
+@media(max-width:820px){.quick{grid-template-columns:1fr 1fr}.quick a{border-right:0;border-bottom:1px solid var(--line);padding-left:0}}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;margin-top:8px}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:16px}}
+.tl .row{grid-template-columns:78px minmax(0,1fr)}
+.when{font:800 15px "Roboto Condensed",sans-serif;color:var(--blue);padding-top:2px;white-space:nowrap}
+.when.hot{color:var(--ochre)}
+.tl b{display:block;font-size:17px}.tl span{color:var(--soft);font-size:14.5px}
+.guide-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.guide-list a:hover b{color:var(--blue)}
+.guide-list b{font:700 20px "Roboto Condensed",sans-serif}.guide-list span{grid-column:1;color:var(--soft);font-size:15px}
+.guide-list i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--orange);font-size:22px}
+</style>
+<section class="view" id="v-home" aria-labelledby="h-home">
+  <div class="hero">
+    <img src="hero.jpg" alt="Smiling GRPS scholars in school uniforms on a playground">
+    <div class="wrap">
+      <h1 id="h-home">Title I, made clear for every GRPS school.</h1>
+      <p>What to do, when to do it, what to save, and the forms to get it done.</p>
+      <div class="find">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" stroke="#005596" stroke-width="2.5" fill="none"/><path d="M16 16l5 5" stroke="#005596" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <label for="q" style="position:absolute;left:-9999px">Search Title I guidance and forms</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Try “family night food”, “activity log” or “homeless”">
+        <div class="hits" id="hits" role="listbox" aria-label="Results"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="quick" aria-label="Most-used forms">
+      <a href="https://docs.google.com/forms/d/1D1gGilTIATtMA7F8U-Buf_5du6n2YeFqsGOB2m2NAk8/viewform"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="3" width="24" height="28" rx="4" fill="#fde5d2"/><path d="M11 12h12M11 17h12M11 22h7" stroke="#f47b20" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Pre-authorization</b><span>Before any purchase or family event</span></div></a>
+      <a href="https://drive.google.com/file/d/1wE3w2ghB14MHanib6wZi6tfeZ7uS0nns/view"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="#dce7f1"/><path d="M17 9v8l5 4" stroke="#005596" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><b>Activity log</b><span>All federally funded staff, due weekly</span></div></a>
+      <a href="https://docs.google.com/document/d/1ARA7zEF0twZTH_wXXKTbv_9GsJydyCUN2PSwTae3AIc/edit"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="5" width="26" height="24" rx="4" fill="#dce7f1"/><path d="M9 13h4M9 19h4M16 13h9M16 19h9" stroke="#005596" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Sign-in sheet</b><span>English and Spanish</span></div></a>
+      <a href="#forms"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c3 7 11 11 11 20a11 11 0 0 1-22 0c0-6 4-10 7-13 0 4 2 6 4 7-1-5-1-10 0-14z" fill="#eeb211"/></svg><div><b>All forms</b><span>Templates, plans and guides</span></div></a>
+    </div>
+    <a href="#about" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f47b20;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1b1006"/></svg></span><span style="flex:1 1 300px"><b style="font:700 21px 'Roboto Condensed',sans-serif">New to Title I? Start here.</b><br><span style="color:var(--soft)">What Title I is, how the money reaches your school, and the GRPS video.</span></span><span class="more" style="color:var(--blue)">What is Title I?</span></a>
+    <div class="split">
+      <div>
+        <h2 id="nowTitle">Due in December</h2>
+        <p style="margin:0 0 6px;color:var(--soft)">For every Title I school. <a href="#calendar">See the whole year</a></p>
+        <div class="tl" id="nowList"></div>
+      </div>
+      <div>
+        <h2>Guides</h2>
+        <p style="margin:0 0 6px;color:var(--soft)">Short, plain answers with GRPS examples.</p>
+        <div class="guide-list" id="homeGuides"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY SCHOOL -->
+<style>
+.big3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big3 div{padding:20px 18px 18px 0}.big3 div+div{padding-left:22px;border-left:1px solid var(--line)}
+.big3 b{display:block;font:800 clamp(36px,4.4vw,52px)/1 "Roboto Condensed",sans-serif;color:var(--blue)}
+.big3 b.warn{color:var(--ochre)}.big3 span{font-size:14.5px;color:var(--soft)}
+@media(max-width:700px){.big3{grid-template-columns:1fr 1fr}.big3 div+div{border-left:0;padding-left:0}.big3 div:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
+.flowhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:24px;font-size:13px;font-weight:700;color:var(--soft);padding:10px 0;border-bottom:1px solid var(--line)}
+.flowhead .st{width:auto;padding:0;border-radius:0;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.need{border-bottom:1px solid var(--line)}
+.need>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:24px;align-items:center;width:100%;padding:18px 0;cursor:pointer}
+.need>button:focus-visible{outline:3px solid var(--orange)}
+.need .nm{font:700 18px "Roboto Condensed",sans-serif}
+.need .nm small{display:block;font:400 13.5px Roboto,sans-serif;color:var(--soft);margin-top:2px}
+.track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:34px}
+.track::before{content:"";position:absolute;left:16.6%;right:16.6%;top:50%;height:3px;background:var(--line)}
+.track i{position:relative;justify-self:center;width:22px;height:22px;border-radius:50%;border:3px solid var(--blue);background:var(--bg)}
+.track i.y{background:var(--orange);border-color:var(--orange)}
+.track i.p{background:linear-gradient(90deg,var(--orange) 50%,var(--bg) 50%);border-color:var(--orange)}
+.track i.n{border-color:var(--red);border-style:dashed}
+.need .det{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:0 0 22px;font-size:15px}
+.need.open .det{display:grid}.need .det b{display:block;font-size:12.5px;color:var(--soft);margin-bottom:2px}
+.flowhead .tip{grid-column:2}
+@media(max-width:760px){.flowhead{grid-template-columns:1fr}.flowhead>span:first-child{display:none}.need>button{grid-template-columns:1fr;gap:8px}.need .det{grid-template-columns:1fr;gap:10px}}
+.health{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:14px 0 8px;max-width:620px}
+.health i{display:block}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14.5px;color:var(--soft)}
+.docs .row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr)}
+.docs .row b{display:flex;align-items:baseline}
+.docs .row span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.docs .row{grid-template-columns:1fr}}
+.decide{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+</style>
+<style>
+.schT{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0 8px}
+.schT div{padding:16px 14px 16px 0}.schT b{display:block;font:800 30px/1.05 "Roboto Condensed",sans-serif;color:var(--blue)}.schT span{font-size:14px;color:var(--soft)}
+.schT b.r{color:var(--red)}.schT b.y{color:var(--ochre)}.schT b.g{color:var(--green)}
+@media(max-width:700px){.schT{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sdoc{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.sdoc b{display:flex;gap:8px;align-items:center}.sdoc span{color:var(--soft);font-size:14.5px}.sdoc a{font-weight:700;white-space:nowrap}
+@media(max-width:700px){.sdoc{grid-template-columns:1fr;gap:4px}}
+.snext{border-left:5px solid var(--orange);background:var(--paper,#f6f8fb);padding:18px 20px;margin-top:26px;border-radius:0 10px 10px 0}
+.snext h3{margin:0 0 8px}.snext ol{margin:6px 0 0;padding-left:20px}.snext li{margin:4px 0}
+</style>
+<style>.t1l,.fixl{margin:10px 0 0;padding-left:22px}.t1l li,.fixl li{margin:6px 0}.cnal.g{color:var(--green)}.cnal.y{color:var(--ochre)}.cnal.r{color:var(--red)}</style>
+<section class="view" id="v-school" aria-labelledby="h-school">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / My school</div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end">
+      <div><h1 id="h-school">My school</h1><p class="lead" id="schSub" style="margin-top:8px">Schoolwide program · 2026–27 · pilot school for the new Title I folder</p></div>
+      <label style="font-size:14px;color:var(--soft)">School<br><select id="schPick" style="font:16px Roboto,sans-serif;min-height:46px;max-width:100%;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);color:var(--ink)"></select></label>
+    </div>
+    <div id="schGen"></div>
+    <div id="khDeep" hidden></div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<style>
+.cal{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;margin-top:30px}
+.mlist{display:flex;flex-direction:column;position:sticky;top:108px;align-self:start}
+.mlist button{all:unset;cursor:pointer;padding:9px 0 9px 14px;border-left:3px solid var(--line);font-weight:500;min-height:26px}
+.mlist button[aria-pressed=true]{border-left-color:var(--orange);color:var(--blue);font-weight:700}
+.mlist button:focus-visible{outline:3px solid var(--orange)}
+@media(max-width:760px){.cal{grid-template-columns:1fr;gap:10px}.mlist{position:static;flex-direction:row;overflow-x:auto;gap:4px}.mlist button{border-left:0;border-bottom:3px solid var(--line);padding:10px 12px}.mlist button[aria-pressed=true]{border-bottom-color:var(--orange)}}
+.tl2 .row{grid-template-columns:84px minmax(0,1fr)}
+.tl2 b{display:block;font-size:17.5px}.tl2 .meta{color:var(--soft);font-size:14.5px}
+.tag{font-size:12.5px;font-weight:700;color:var(--ochre);margin-left:6px}
+</style>
+<style>.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:24px 0 26px;border-bottom:1px solid var(--line)}
+.ph{background:none;border:0;border-top:5px solid var(--line);padding:12px 10px 14px 0;text-align:left;cursor:pointer}
+.ph b{display:block;font:800 18px/1.15 "Roboto Condensed",sans-serif}.ph span{display:block;font-size:13.5px;color:var(--soft);margin-top:3px}
+.ph.on{border-top-color:var(--orange)}.ph.on b{color:var(--blue)}
+.mphase{font:800 13px "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ochre)}
+.mlist small{font-size:11px;font-weight:800;color:var(--orange);text-transform:uppercase;margin-left:4px}
+.lvrow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lvh b{display:block;font-size:16.5px;color:var(--blue)}.lvh span{font-size:13.5px;color:var(--soft)}
+.lvrow ul{margin:0;padding-left:20px}.lvrow li{margin-bottom:5px}
+.lvrow.fx .lvh b{color:var(--ochre)}
+@media(max-width:760px){.phases{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto}.lvrow{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-calendar" aria-labelledby="h-cal">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / Calendar</div>
+    <h1 id="h-cal">The continuous improvement year</h1>
+    <p class="lead">What Leadership &amp; Learning, the district and schools each do every month, in five phases. Select a phase or a month.</p>
+    <div class="phases" id="phases" role="group" aria-label="Phases"></div>
+    <div class="cal"><div class="mlist" id="mlist" role="group" aria-label="Months"></div><div><span class="mphase" id="mPhase"></span><h2 id="mName" style="margin-top:2px"></h2><div id="mTasks"></div>
+    <p class="src" style="margin-top:24px">Source: Proposed GRPS Continuous Improvement Calendar. July has no planned activity. <a href="CI_Calendar_High_Level.pdf">One-page calendar (PDF) ↗</a> · <a href="GRPS_CI_Calendar_by_Level.docx">Calendar by level (Word) ↗</a></p></div></div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<style>
+.feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;background:var(--tint);border-left:6px solid var(--orange);padding:26px 28px;margin:30px 0 8px;border-radius:0 18px 18px 0}
+.feature h2{margin:0 0 6px;font-size:28px}
+.feature ul{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+@media(max-width:700px){.feature{grid-template-columns:1fr}}
+.fgroup h3{margin:42px 0 4px;font-size:22px;color:var(--blue)}
+.frow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) auto;gap:6px 26px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.frow b{font-size:16.5px}.frow span{color:var(--soft);font-size:15px}
+.frow a.open{font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.frow a.open::after{content:" ↗";color:var(--orange)}
+@media(max-width:700px){.frow{grid-template-columns:1fr}}
+.copybox{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:10px;font-size:15px;white-space:pre-wrap}
+</style>
+<section class="view" id="v-forms" aria-labelledby="h-forms">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / Forms</div>
+    <h1 id="h-forms">Forms and templates</h1>
+    <p class="lead">Everything the 2023 handbook kept in its appendix, now current and one click away.</p>
+    <div class="feature">
+      <div><h2>Title I / Section 31a pre-authorization</h2><span style="color:var(--soft)">Submit before you buy, book or promise anything paid with Title I. Approval comes back by email.</span>
+        <ul><li>Every family event, supply order and contracted service</li><li>Food: up to $5 a person under 1 hour, $15 for 1 hour or more</li><li>Attach the agenda; after the event, save sign-in and evaluations</li></ul></div>
+      <a class="btn go" href="https://docs.google.com/forms/d/1D1gGilTIATtMA7F8U-Buf_5du6n2YeFqsGOB2m2NAk8/viewform">Open the form ↗</a>
+    </div>
+    <div id="formGroups"></div>
+    <h3 style="margin:42px 0 4px;font-size:22px;color:var(--blue)">Sample agendas for Title I family events</h3>
+    <p style="color:var(--soft);margin:0;max-width:75ch">Copy one, paste it into your agenda, and fill in the brackets. MDE counts an agenda as evidence only when it names the topic and the discussion, so keep those lines. Remember the pre-authorization form for food and supplies ($5 a person under 1 hour, $15 for 1 hour or more).</p>
+    <div class="seg" id="agTabs" role="group" aria-label="Sample agenda" style="margin-top:16px"><button type="button" data-a="night" aria-pressed="true">Family learning night</button><button type="button" data-a="input" aria-pressed="false">Family input meeting</button></div>
+    <div class="copybox" id="agenda">[School name] · Title I Family Learning Night
+Reading together at home: grades K–2
+[Date] · [Start]–[End] (60 minutes) · [Room]
+Hosted by: [principal], [Title I staff], [family engagement staff]
+
+PURPOSE
+Families leave with two reading routines to use at home, tied to our Title I plan goal: [paste the goal from your plan].
+
+AGENDA
+5:30  Welcome, sign-in, dinner (15 min)
+      Name tags; interpretation and childcare start
+5:45  Why reading at home matters (10 min)
+      Where our scholars are now, in plain language; how Title I supports them
+5:55  Learn it, try it: two routines (20 min)
+      Discussion: sounding out words together; asking questions while reading
+6:15  Practice with your scholar (10 min)
+      Families practice with take-home books; staff coach at each table
+6:25  Your voice in our Title I program (5 min)
+      Discussion: What helps your family most? What should we offer next?
+6:30  Event evaluation and take-home kits
+
+TAKE-HOME
+Leveled books, routine cards in [languages], how to reach your scholar's teacher
+
+SUPPORTS
+Interpretation in: [languages] · Childcare: [yes/no] · Transportation help: [yes/no]
+
+AFTER THE EVENT, SAVE TO 03 FAMILY ENGAGEMENT
+Agenda, sign-in sheet, evaluation results, materials, photos without scholar names</div>
+    <template id="agNight">[School name] · Title I Family Learning Night
+Reading together at home: grades K–2
+[Date] · [Start]–[End] (60 minutes) · [Room]
+Hosted by: [principal], [Title I staff], [family engagement staff]
+
+PURPOSE
+Families leave with two reading routines to use at home, tied to our Title I plan goal: [paste the goal from your plan].
+
+AGENDA
+5:30  Welcome, sign-in, dinner (15 min)
+      Name tags; interpretation and childcare start
+5:45  Why reading at home matters (10 min)
+      Where our scholars are now, in plain language; how Title I supports them
+5:55  Learn it, try it: two routines (20 min)
+      Discussion: sounding out words together; asking questions while reading
+6:15  Practice with your scholar (10 min)
+      Families practice with take-home books; staff coach at each table
+6:25  Your voice in our Title I program (5 min)
+      Discussion: What helps your family most? What should we offer next?
+6:30  Event evaluation and take-home kits
+
+TAKE-HOME
+Leveled books, routine cards in [languages], how to reach your scholar's teacher
+
+SUPPORTS
+Interpretation in: [languages] · Childcare: [yes/no] · Transportation help: [yes/no]
+
+AFTER THE EVENT, SAVE TO 03 FAMILY ENGAGEMENT
+Agenda, sign-in sheet, evaluation results, materials, photos without scholar names</template><template id="agInput">[School name] · Title I Family Input Meeting
+Our compact and family engagement plan
+[Date] · [Start]–[End] (45 minutes) · [Room or video link]
+Hosted by: [principal], [parent representative]
+
+PURPOSE
+Families review and help revise the school-parent compact and the family engagement plan, and share how to use our family engagement funds.
+
+AGENDA
+1. Welcome and sign-in (5 min)
+2. How Title I works at our school (10 min)
+   Discussion: our plan goals; how we choose scholars for extra help
+3. Review the compact together (10 min)
+   Discussion: Is each promise clear and doable? What should change?
+4. Review the family engagement plan (10 min)
+   Discussion: Which events helped? Which times and supports work best?
+5. Family engagement funds (5 min)
+   Discussion: How should we use our share next year?
+6. Next steps and evaluation (5 min)
+
+SUPPORTS
+Interpretation in: [languages] · Childcare: [yes/no] · Light refreshments within district limits
+
+AFTER THE MEETING, SAVE TO 03 FAMILY ENGAGEMENT
+Agenda, sign-in sheet, notes with each change families asked for, evaluation results, revised compact and plan</template>
+    <p><button class="btn" id="copyAgenda" type="button">Copy agenda</button> <span id="copied" role="status" style="color:var(--green);font-weight:600"></span></p>
+  </div>
+</section>
+
+<!-- GUIDES INDEX -->
+<section class="view" id="v-guides" aria-labelledby="h-guides">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / Guides</div>
+    <h1 id="h-guides">Guides</h1>
+    <p class="lead">Each guide answers one job, points to the form and tells you what to save.</p>
+    <div class="guide-list" id="allGuides" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.vid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin-top:30px;border-radius:22px;overflow:hidden;background:#004a83;color:#fff;text-decoration:none}
+.vid .pic{position:relative;min-height:280px;background:url(hero.jpg) 60% 40%/cover}
+.vid .pic::after{content:"";position:absolute;inset:0;background:rgba(0,40,80,.35)}
+.vid .play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:#f47b20;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+.vid .txt{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.vid .txt b{font:700 28px/1.1 "Roboto Condensed",sans-serif}.vid .txt span{opacity:.9}
+.vid .txt em{font-style:normal;color:#ffd7b8;font-weight:700}
+@media(max-width:760px){.vid{grid-template-columns:1fr}.vid .pic{min-height:200px}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:20px 22px 20px 0}.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font:800 22px/1.15 "Roboto Condensed",sans-serif;color:var(--blue);margin-bottom:6px}.facts span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.facts{grid-template-columns:1fr}.facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0;counter-reset:f}
+.flow div{position:relative;padding:0 22px 0 0}.flow div::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#1b1006;font:800 18px "Roboto Condensed",sans-serif;margin-bottom:12px}
+.flow div:not(:last-child)::after{content:"";position:absolute;left:48px;right:8px;top:20px;height:2px;background:var(--line)}
+.flow b{display:block;font-size:17px}.flow span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:18px}.flow div::after{display:none}}
+</style>
+<section class="view" id="v-about" aria-labelledby="h-about">
+  <div class="wrap page fam">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / What is Title I?</div>
+    <h1 id="h-about">What is Title I?</h1>
+    <p class="lead">The largest federal program for K–12 schools. It sends extra money to schools with many families living in poverty, so scholars there get what they need to meet Michigan's standards.</p>
+    <a class="vid" href="https://drive.google.com/file/d/11q05JS21Qo3cVjAu0cDzuc2AeNTCOR9i/view">
+      <span class="pic"><span class="play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#1b1006"/></svg></span></span>
+      <span class="txt"><em>Watch first</em><b>Title I at Grand Rapids Public Schools</b><span>A short GRPS video on why Title I exists and what it pays for, from tutoring to family literacy nights. Opens in Google Drive.</span></span>
+    </a>
+    <h2>Three things to know</h2>
+    <div class="facts">
+      <div><b>It's extra, not core</b><span>Title I adds to what the district already gives every school. It pays for the "important extras": more help, more time, more family partnership.</span></div>
+      <div><b>It follows poverty</b><span>Money comes to GRPS based on census poverty counts. The district ranks its schools by poverty and serves the highest first.</span></div>
+      <div><b>Schools decide, with families</b><span>Each Title I school plans its own use of the money from its needs assessment, with staff and families at the table.</span></div>
+    </div>
+    <h2>How the money reaches scholars</h2>
+    <div class="flow">
+      <div><b>Congress</b><span>Funds Title I, Part A of ESEA, as amended by ESSA.</span></div>
+      <div><b>MDE</b><span>Allocates to Michigan districts and approves GRPS's application in NexSys.</span></div>
+      <div><b>GRPS</b><span>Sets aside required amounts, including 1% for family engagement, then allocates to schools by poverty rank.</span></div>
+      <div><b>Your school</b><span>Spends it on the strategies in its Title I plan, tied to needs in its CNA.</span></div>
+    </div>
+    <h2>Schoolwide or targeted assistance</h2>
+    <p>A school with at least 40% of scholars from low-income families can run a <b>schoolwide program</b>: Title I upgrades the whole school, and every scholar may benefit. In 2026–27, 39 GRPS Title I schools are schoolwide. Three are targeted assistance: Center for Economicology, City High Middle School and Zoo School. In a <b>targeted assistance</b> school, Title I serves only the scholars identified as most at risk. <a href="#scholars">How scholars are chosen</a></p>
+    <h2>What Title I can pay for</h2>
+    <p>Anything in the school's Title I plan that is reasonable, necessary and tied to a need: extra staff such as interventionists and coaches, tutoring and extended learning time, professional learning, materials for those services, and family engagement. It can't replace what the district would pay for anyway, and it never pays for gift cards, raffles, cash incentives or fundraisers. <a href="#pay">See 40+ costs with GRPS examples</a></p>
+    <h2>What every Title I school must do</h2>
+    <ul style="padding-left:20px;max-width:70ch"><li>Complete a needs assessment (CNA) and a Title I plan each year</li><li>Hold an annual Title I meeting for families by October 15</li><li>Write a school-parent compact and a family engagement plan with families</li><li>Use written criteria to choose scholars for extra services</li><li>Keep records: agendas, sign-ins, evaluations, activity logs</li><li>Evaluate the program every year and adjust</li></ul>
+    <p class="src">Video: Title I video (1080p), GRPS State &amp; Federal Programs, 2023. Owner of this page: State &amp; Federal Programs. Last reviewed December 2026.</p>
+  </div>
+</section>
+
+<!-- PAY -->
+<style>
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tests div{padding:20px 22px 20px 0}.tests div+div{padding-left:22px;border-left:1px solid var(--line)}
+.tests b{display:block;font:800 21px/1.15 "Roboto Condensed",sans-serif;margin-bottom:6px}.tests b::before{content:"✓ ";color:var(--orange)}.tests span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.tests{grid-template-columns:1fr}.tests div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:22px 0 8px}
+.ctrl input{font:16px Roboto,sans-serif;min-height:46px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.cats button{border:1.5px solid var(--line);background:none;border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:14.5px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.items .row{grid-template-columns:minmax(0,1.15fr) 110px minmax(0,1.5fr)}
+.items .row b{font-size:16.5px}.items .row .why{color:var(--soft);font-size:15px}
+.items .ex{display:block;margin-top:6px;font-size:14.5px;color:var(--ink)}.items .ex::before{content:"Example: ";font-weight:700;color:var(--blue)}
+.v{font-weight:700;font-size:14.5px;white-space:nowrap}.v-y{color:var(--green)}.v-c{color:var(--ochre)}.v-n{color:var(--red)}
+.cathead{font:700 13px Roboto,sans-serif;color:var(--soft);padding:22px 0 6px;border-bottom:2px solid var(--blue)}
+@media(max-width:700px){.items .row{grid-template-columns:1fr;gap:4px}}
+.cases .row{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.cases b{font-size:17px}.cases span{color:var(--soft)}
+@media(max-width:700px){.cases .row{grid-template-columns:1fr}}
+.srcs{columns:2;column-gap:40px;padding-left:20px;font-size:14.5px}.srcs li{margin:0 0 6px;break-inside:avoid}@media(max-width:700px){.srcs{columns:1}}
+</style>
+<section class="view" id="v-pay" aria-labelledby="h-pay">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / What Title I can pay for</div>
+    <h1 id="h-pay">What Title I can pay for</h1>
+    <p class="lead">Most things that help scholars who are behind can be paid with Title I, if they're in your plan and tied to a need. Find a cost below, or test your own with the three questions.</p>
+    <div class="tests">
+      <div><b>It's in the plan</b><span>Named in your Title I plan and tied to a need in your CNA.</span></div>
+      <div><b>It's reasonable and necessary</b><span>A careful person would pay this price, for this purpose, for these scholars, this school year.</span></div>
+      <div><b>It adds, not replaces</b><span>It's extra to what the district already provides, and it isn't on the never list.</span></div>
+    </div>
+    <div class="ctrl">
+      <div class="seg" id="payProg" role="group" aria-label="Program type"></div>
+      <label for="payQ" style="position:absolute;left:-9999px">Search costs</label><input id="payQ" type="search" placeholder="Search, e.g. snacks, tutoring, iPads">
+    </div>
+    <div class="cats" id="payCats" role="group" aria-label="Category"></div>
+    <div class="items" id="payItems" aria-live="polite"></div>
+    <p id="payNone" style="display:none;color:var(--soft)">Nothing matches. Ask State &amp; Federal Programs before you buy.</p>
+    <p style="font-size:14.5px;color:var(--soft);margin-top:14px"><span class="v v-y">Yes</span> generally allowable when it passes the three questions · <span class="v v-c">Yes, if</span> allowable only under the condition shown · <span class="v v-n">No</span> not allowable with Title I</p>
+
+    <h2>Real GRPS decisions</h2>
+    <p class="lead" style="margin-bottom:10px">How recent funding questions were settled. Use them as patterns, not precedents: every cost still goes through pre-authorization.</p>
+    <div class="cases" id="cases"></div>
+
+    <h2>Quick facts from MDE</h2>
+    <ul style="padding-left:20px;max-width:75ch">
+      <li>MDE treats administrative costs as allowable with a 10% guideline, and limits Title I-A carryover to 15%.</li>
+      <li>Equipment of $5,000 or more per unit counts as capital outlay: allowed, but it needs approval and goes on the federal inventory.</li>
+      <li>Extended day and year, health and social needs, transportation, substitutes and stipends are all generally allowable.</li>
+      <li>Supplement, not supplant is tested on the district's allocation method, not item by item. Each cost must still fit Title I's intent and purpose.</li>
+    </ul>
+    <p style="margin-top:22px"><a class="btn go" href="#spend">Check a purchase step by step</a> <a class="btn" href="https://docs.google.com/forms/d/1D1gGilTIATtMA7F8U-Buf_5du6n2YeFqsGOB2m2NAk8/viewform">Pre-authorization form ↗</a></p>
+
+    <h2>Sources</h2>
+    <ul class="srcs">
+      <li><a href="https://drive.google.com/file/d/1a4UlyJ-CJx4ruXLq15YaeGpOFbNeoN-t/view">MDE Office of Educational Supports, Generally Allowable Use of Funds (9/8/2020)</a></li>
+      <li><a href="https://www.ed.gov/media/document/dear-colleague-letter-guidance-states-schoolwide-program-flexibilities-improve-student-success-january-21-2026-113138.pdf">U.S. Department of Education, letter on schoolwide program flexibilities (1/21/2026)</a></li>
+      <li><a href="https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/ESEA%20-%20Title%20I-A%20Spending%20Snapshot%20-%204.14.2026.pdf">Maine DOE, Title I-A Spending Snapshot (4/14/2026)</a></li>
+      <li><a href="https://www.nysed.gov/essa/title-i-part-allowable-and-unallowable-expenditures">NYSED, Title I-A allowable and unallowable expenditures</a></li>
+      <li><a href="https://www.isbe.net/Pages/Schoolwide-Programs.aspx">ISBE, Schoolwide programs (examples of schoolwide strategies)</a></li>
+      <li><a href="https://www.oregon.gov/ode/schools-and-districts/grants/ESEA/Documents/Student%20Incentives.pdf">Oregon DOE, Student incentives and federal funds (Letter to Anderson)</a></li>
+      <li><a href="https://www.law.cornell.edu/cfr/text/2/200.438">2 CFR 200.438, Entertainment costs</a></li>
+      <li>GRPS: Budget Needs 2026–27; Curriculum Funding Overview (June 2026)</li>
+    </ul>
+    <p class="src">Other states' guides are used for examples only. MDE and GRPS rules decide. Owner: State &amp; Federal Programs. Last reviewed December 2026.</p>
+  </div>
+</section>
+
+<!-- SPEND -->
+<style>
+.step{max-width:760px;margin-top:30px}
+.prog{display:flex;gap:6px;margin-bottom:22px}.prog i{flex:1;height:6px;border-radius:999px;background:var(--line)}.prog i.on{background:var(--orange)}
+.qtext{font:700 clamp(24px,3vw,32px)/1.15 "Roboto Condensed",sans-serif;margin:0 0 8px}
+.qhelp{color:var(--soft);margin:0 0 22px}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans button{min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
+.ans button:hover{border-color:var(--blue)}
+.verdict{border-top:6px solid var(--green);padding-top:20px}.verdict.fix{border-top-color:var(--red)}
+.verdict h3{font-size:28px;margin-bottom:8px}
+.never{columns:2;column-gap:40px;margin:10px 0;padding-left:20px}
+@media(max-width:600px){.never{columns:1}}
+</style>
+<section class="view" id="v-spend" aria-labelledby="h-spend">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / Before you spend</div>
+    <h1 id="h-spend">Before you spend Title I money</h1>
+    <p class="lead">Five quick questions, one at a time. Then the form, and what to save.</p>
+    <div class="step" id="stepper" aria-live="polite"></div>
+    <h2>Never allowable with Title I</h2>
+    <ul class="never"><li>Gift cards</li><li>Raffles and door prizes</li><li>Scholar or employee incentives</li><li>Fundraisers</li><li>Honor roll celebrations</li><li>Anything not in the approved budget</li></ul>
+    <h2>Where districts get findings</h2>
+    <p style="margin:0 0 6px;color:var(--soft)">From MDE's list of common federal program and fiscal findings.</p>
+    <ul style="padding-left:20px;max-width:70ch"><li>Spending more than 10% over the approved amount</li><li>Buying items the Consolidated Application never approved</li><li>Charging the wrong building or account code</li><li>Time and effort that doesn't match the work done</li><li>No agenda and sign-in behind parent-event stipends</li><li>No inventory that meets federal rules</li></ul>
+    <h2>Supplement, not supplant</h2>
+    <p style="max-width:70ch">It's a district test, not a test of each purchase. GRPS must show its method for giving state and local money to schools gives each Title I school what it would get without Title I. In a schoolwide school, what Title I buys supports the whole plan, and every scholar may benefit.</p>
+    <p class="src">Written processes: D2.1.2 allowable budget requests (draft) · D3.1 inventory · D3.2 activity logs. Owner: State &amp; Federal Programs.</p>
+  </div>
+</section>
+
+<!-- SCHOLARS -->
+<style>.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;max-width:760px}.steps li{counter-increment:s;display:grid;grid-template-columns:54px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line)}.steps li::before{content:counter(s);font:800 30px/1 "Roboto Condensed",sans-serif;color:var(--orange)}.steps b{display:block;font-size:17.5px}.steps span{color:var(--soft)}</style>
+<section class="view" id="v-scholars" aria-labelledby="h-sch">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / Choosing scholars</div>
+    <h1 id="h-sch">Choosing scholars for services</h1>
+    <p class="lead">Schoolwide and targeted assistance schools both need written entrance and exit criteria, and proof they followed them.</p>
+    <div style="margin-top:26px" class="seg" id="ptype" role="group" aria-label="Program type"></div>
+    <div id="pbody" style="max-width:760px;margin-top:18px"></div>
+    <h2>Every screening window</h2>
+    <ol class="steps">
+      <li><div><b>Screen</b><span>Fall, winter and spring, on the district data calendar.</span></div></li>
+      <li><div><b>Rank by need</b><span>By grade and subject, with more than one measure. Teacher recommendation can be one.</span></div></li>
+      <li><div><b>Serve the greatest need first</b><span>If a lower-scoring scholar isn't served, write down why.</span></div></li>
+      <li><div><b>Add scholars who qualify automatically</b><span>Scholars experiencing homelessness are eligible because of that status, not test scores.</span></div></li>
+      <li><div><b>Regroup and exit</b><span>Use the written exit criteria. Many schools regroup after each NWEA window, in December, February and May.</span></div></li>
+      <li><div><b>Save it</b><span>Eligibility list, service roster and exit records go in 05 Monitoring Evidence.</span></div></li>
+    </ol>
+    <p class="src">MDE School Study Guide S2.4 and S1.1.5 · Written process D2.10.2 homeless eligibility (draft). New district cut scores will replace the 2023 handbook's, whose PSAT 8/9 entry and exit ranges overlap.</p>
+  </div>
+</section>
+
+<!-- FAMILIES -->
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.three div{padding:20px 20px 20px 0}.three div+div{padding-left:22px;border-left:1px solid var(--line)}
+.three b{display:block;font:800 26px "Roboto Condensed",sans-serif;color:var(--blue)}.three span{color:var(--soft);font-size:15px}
+@media(max-width:620px){.three{grid-template-columns:1fr}.three div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.check{list-style:none;padding:0;margin:10px 0;max-width:760px}.check li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--orange);margin-top:1px}
+.fam p{max-width:70ch}
+</style>
+<section class="view" id="v-families" aria-labelledby="h-fam">
+  <div class="wrap page fam">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / Families</div>
+    <h1 id="h-fam">Working with families</h1>
+    <p class="lead">MDE looks for real family input into the plan, the compact, the family engagement plan and the annual meeting, not just attendance.</p>
+    <div class="three"><div><b>Agenda</b><span>With the topic and discussion points</span></div><div><b>Sign-in sheet</b><span>Event name and date on it</span></div><div><b>Evaluation</b><span>From the families who came</span></div></div>
+    <p style="color:var(--soft);font-size:15px">Every Title I family event needs all three, saved in 03 Family Engagement. <a href="#forms">Get the templates</a></p>
+    <h2>Annual Title I meeting, by October 15</h2>
+    <p>Check what your meeting covers. When all eight are checked, your agenda is complete.</p>
+    <ul class="check" id="annual"></ul><p id="annualCount" style="font-weight:700"></p>
+    <h2>The school-parent compact</h2>
+    <p>Write it with families each spring and talk it through child by child at fall conferences. Save the revision agenda and sign-in.</p>
+    <h2>The school family engagement plan</h2>
+    <p>Use MDE's template. It carries out the Board's policy. Update the meeting dates every year, link this year's compact, and review it with families.</p>
+    <h2>Families decide how family engagement money is spent</h2>
+    <p>GRPS sets aside 1% of its Title I allocation for family engagement and sends 90% of that to schools. Families must have a say in how it's used. Hold one input meeting each spring, before budgets are set.</p>
+    <p class="src">MDE School Study Guide S4.2–S4.8 · Written processes D2.1.5 and D2.1.7 (drafts). Owner: Family &amp; Community Engagement with State &amp; Federal Programs.</p>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section class="view" id="v-staff" aria-labelledby="h-staff">
+  <div class="wrap page fam">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / Staff paid with Title I</div>
+    <h1 id="h-staff">Staff paid with Title I</h1>
+    <p class="lead">Time and effort records must match the work. Activity logs are how GRPS shows that.</p>
+    <h2>Activity logs</h2>
+    <p>Since the week of November 23, 2026, everyone paid wholly or partly from federal funds keeps a weekly activity log: one tab per week in their own spreadsheet, finished by the last working day of the week. Supervisors review each log. The instructions, a sample and a short video walk through it. Never put scholar names, initials or ID numbers in a log.</p>
+    <p><a class="btn" href="https://drive.google.com/file/d/1wE3w2ghB14MHanib6wZi6tfeZ7uS0nns/view">Activity log instructions ↗</a> <a class="btn" href="https://drive.google.com/file/d/1Z_qZEgZ_WxMpen9D38edCtivutae30E2/view">Watch the video ↗</a></p>
+    <h2>Semi-annual certifications</h2>
+    <p>Staff paid fully from Title I sign a certification twice a year. The Business Office keeps them; the school folder only records that they were filed.</p>
+    <h2>Duties</h2>
+    <p>In a schoolwide school, Title I staff support the whole plan. In a targeted assistance school, Title I teachers hold the caseload, and Title I paraprofessionals work under a teacher's direct supervision and don't have their own caseload.</p>
+    <p>Title I staff may cover non-instructional duties (lunch, recess, buses) only if other staff in the same role do too. Title I classes are never canceled so Title I staff can substitute.</p>
+    <h2>Qualifications</h2>
+    <p>"Highly qualified" ended with ESSA. Teachers must meet state certification and licensure. If a class is taught for 4 or more consecutive weeks by a teacher who doesn't, families must be told. Title I paraprofessionals must meet Michigan's paraprofessional requirements.</p>
+    <p class="src">Written process D3.2 activity logs (no draft yet) · MDE District Study Guide, all federal programs. Owner: State &amp; Federal Programs with the Business Office and HR.</p>
+  </div>
+</section>
+
+<!-- CHANGES -->
+<section class="view" id="v-changes" aria-labelledby="h-ch">
+  <div class="wrap page fam">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / What changed</div>
+    <h1 id="h-ch">What changed since the 2023 handbook</h1>
+    <p class="lead">Updated when the law, MDE or GRPS changes something you do.</p>
+    <div id="changes" style="margin-top:20px"></div>
+    <p class="src">Owner: State &amp; Federal Programs. Last reviewed December 2026. Federal proposals don't change GRPS practice until MDE says so.</p>
+  </div>
+</section>
+
+<!-- WRITTEN PROCESSES -->
+<section class="view" id="v-processes" aria-labelledby="h-wp">
+  <div class="wrap page">
+    <div class="eyebrow"><a href="#home">Home</a> / <a href="#guides">Guides</a> / Written processes</div>
+    <h1 id="h-wp">GRPS written processes for Title I</h1>
+    <p class="lead">What the district commits to do. Guides link here and update as each process is adopted.</p>
+    <div id="wp" style="margin-top:20px"></div>
+    <p class="src">Stages as of December 4, 2026, from the Written Processes folder.</p>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<style>.ind .row{grid-template-columns:70px minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr)}.ind .row span{color:var(--soft);font-size:15px}.ind .k{font:800 15px "Roboto Condensed",sans-serif;color:var(--blue)}@media(max-width:760px){.ind .row{grid-template-columns:1fr}}</style>
+<style>
+.osrhq{display:grid;grid-template-columns:1.1fr 180px 1.4fr;gap:0;margin:26px 0 0;background:var(--blue);color:#fff;border-radius:18px;overflow:hidden}
+.osrhq>div{padding:26px 28px}.osrhq>div+div{border-left:1px solid rgba(255,255,255,.18)}
+.osrhq .big{display:block;font:800 clamp(64px,8vw,96px)/.9 "Roboto Condensed",sans-serif;color:#fff}
+.osrhq .lbl{display:block;font-weight:700;font-size:18px;margin-top:8px}.osrhq .sub{display:block;font-size:15px;opacity:.85;margin-top:6px}
+.osrhq .ring{display:grid;place-items:center;position:relative}.osrhq svg{width:130px;height:130px;transform:rotate(-90deg)}
+.osrhq circle{fill:none;stroke-width:12}.osrhq .trk{stroke:rgba(255,255,255,.2)}.osrhq .val{stroke:var(--yellow);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .6s}
+.osrhq .rt{position:absolute;text-align:center}.osrhq .rt b{display:block;font:800 30px "Roboto Condensed",sans-serif}.osrhq .rt span{font-size:13px;opacity:.85}
+.osrhq .tag{font:800 13px "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--yellow)}
+.osrhq .now b{color:#fff;display:block;font-size:22px;margin:6px 0 4px}.osrhq .now p{margin:0;opacity:.92;font-size:15.5px}.osrhq .next{display:block;margin-top:12px;font-weight:700;font-size:15px}
+.osrhq a{color:#fff}
+.setdate[hidden]{display:none}.setdate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.setdate label{font-size:13px;font-weight:700;opacity:.85}
+.setdate input{font:15px Roboto,sans-serif;min-height:40px;border-radius:10px;border:0;padding:0 10px}
+.btn.sm{min-height:40px;padding:0 16px;border-color:#fff;color:#fff}
+.syncnote{font-size:13.5px;color:var(--soft);margin:8px 0 0;min-height:1em}
+@media(max-width:860px){.osrhq{grid-template-columns:1fr 1fr}.osrhq .now{grid-column:1/-1;border-left:0!important;border-top:1px solid rgba(255,255,255,.18)}}
+@media(max-width:480px){.osrhq{grid-template-columns:1fr}.osrhq>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
+.tl{position:relative;height:236px;margin:26px 0 0}
+.tl .axis{position:absolute;left:0;right:0;top:100px;height:4px;background:var(--line);border-radius:4px}
+.tl .span{position:absolute;top:96px;height:12px;border-radius:12px;background:color-mix(in srgb,var(--blue) 35%,transparent)}
+.tl .span.done{background:color-mix(in srgb,var(--green) 40%,transparent)}
+.tl .ms{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;width:118px;text-align:center;color:var(--ink);font:inherit}
+.tl .ms .pt{display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--blue);margin:0 auto}
+.tl .ms.done .pt{background:var(--green);border-color:var(--green)}.tl .ms.key .pt{width:24px;height:24px;border-color:var(--orange);background:var(--orange)}
+.tl .ms .t{display:block;font-weight:700;font-size:13.5px;line-height:1.2}.tl .ms .d{display:block;font-size:12.5px;color:var(--soft)}
+.tl .ms.up{top:12px}.tl .ms.up .pt{margin-top:6px}.tl .ms.dn{top:92px}.tl .ms.dn .t{margin-top:6px}
+.tl .ms.up{display:flex;flex-direction:column-reverse;height:98px;justify-content:flex-start}
+.tl .ms[aria-pressed=true] .t{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.tl .today{position:absolute;top:70px;height:64px;width:2px;background:var(--orange)}.tl .today span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:800 12px "Roboto Condensed",sans-serif;color:var(--ochre);white-space:nowrap;text-transform:uppercase}
+.tl .yr{position:absolute;top:214px;font-weight:700;font-size:12.5px;color:var(--soft);transform:translateX(-50%)}
+@media(max-width:760px){.tl{height:auto}.tl .axis,.tl .span,.tl .today,.tl .yr{display:none}
+.tl .ms,.tl .ms.up,.tl .ms.dn{position:static;transform:none;width:100%;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;text-align:left;height:auto;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .ms .pt,.tl .ms.up .pt{margin:0}.tl .ms .t,.tl .ms.dn .t{margin:0;font-size:16px}.tl .ms .d{font-size:14px}}
+.tldet{margin-top:14px;padding:20px 0;border-top:3px solid var(--blue);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 34px}
+.tldet h3{margin:0}.tldet .when{color:var(--soft);font-weight:700;margin-top:4px}.tldet ul{margin:0;padding-left:20px}.tldet li{margin-bottom:6px}
+@media(max-width:700px){.tldet{grid-template-columns:1fr}}
+.trkbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:20px 0 10px}
+.trksum{display:flex;height:12px;border-radius:12px;overflow:hidden;background:var(--line);margin:8px 0 4px}.trksum i{display:block;height:100%}
+.trklegend{font-size:14px;color:var(--soft);margin-bottom:6px}
+.trklist .row{grid-template-columns:132px minmax(0,1.5fr) minmax(0,.9fr);align-items:center}
+.trklist .k{font:800 14px "Roboto Condensed",sans-serif;color:var(--blue);margin-right:8px}
+.trklist .d{display:block;font-size:14.5px;color:var(--soft);margin-top:3px}.trklist .d a{font-size:14.5px}
+.st{border:0;border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer;text-align:left;width:118px}
+.st0{background:color-mix(in srgb,var(--soft) 18%,transparent);color:var(--ink)}.st1{background:color-mix(in srgb,var(--yellow) 45%,transparent);color:var(--ink)}.st2{background:var(--green);color:#fff}
+.st:disabled{cursor:default;opacity:.85}
+.own input{width:100%;font:15px Roboto,sans-serif;min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.own small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}
+@media(max-width:700px){.trklist .row{grid-template-columns:1fr}}
+</style>
+<style>
+.teamwhy{color:var(--soft);margin:4px 0 0;max-width:75ch}
+.teamprog{display:flex;align-items:center;gap:14px;margin:14px 0 6px}.teamprog .bar{flex:1;max-width:360px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.teamprog i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--line);margin-top:10px}
+.seat{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.seat .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px;font-size:13px;color:#fff}
+.seat.full .ck{background:var(--green);border-color:var(--green)}.seat.full .ck::after{content:"✓"}
+.seat b{font-size:16px}.seat .req{font:700 11.5px Roboto,sans-serif;color:var(--ochre);text-transform:uppercase;letter-spacing:.04em;margin-left:6px}
+.seat .hint{display:block;font-size:14px;color:var(--soft);margin:2px 0 8px}
+.seat input{grid-column:2;width:100%;font:15px Roboto,sans-serif;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.seat input:focus{border-color:var(--blue);outline:none}
+.schoolpick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}.schoolpick[hidden]{display:none}
+.schoolpick label{font-weight:700}.schoolpick select,.schoolpick input{font:15px Roboto,sans-serif;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.btn.sm2{min-height:42px;padding:0 16px}
+.teamcopied{color:var(--green);font-weight:700;min-height:1.2em}
+@media(max-width:760px){.seats{grid-template-columns:1fr}}
+</style>
+
+<style>
+.sgctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:24px 0 8px}
+.sgctl input[type=search],.sgctl select,.sgctl input.sgnew{font:15px Roboto,sans-serif;min-height:42px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);color:var(--ink)}
+.sgctl input[type=search]{width:min(300px,100%)}
+.sgsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0 6px}
+.sgsum div{padding:16px 18px 16px 0}.sgsum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.sgsum b{display:block;font:800 34px/1 "Roboto Condensed",sans-serif}.sgsum span{font-size:14px;color:var(--soft)}
+.sgsum .g b{color:var(--green)}.sgsum .r b{color:var(--red)}.sgsum .y b{color:var(--ochre)}
+@media(max-width:700px){.sgsum{grid-template-columns:1fr 1fr}.sgsum div:nth-child(3){border-left:0;padding-left:0}.sgsum div:nth-child(n+3){border-top:1px solid var(--line)}}
+.sgsec{font:800 13px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);padding:26px 0 8px;border-bottom:2px solid var(--blue);display:flex;justify-content:space-between;gap:10px}
+.sgsec small{font-weight:600;color:var(--soft);text-transform:none;letter-spacing:0}
+.sgrow{border-bottom:1px solid var(--line)}
+.sghead{display:grid;grid-template-columns:78px minmax(0,1fr) 150px 170px 30px;gap:6px 18px;align-items:center;padding:14px 0;cursor:pointer}
+.sghead .id{font:800 15px "Roboto Condensed",sans-serif;color:var(--blue)}
+.sghead b{font-size:16.5px;display:block}.sghead .off{display:block;font-size:13.5px;color:var(--soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgpill{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;justify-self:start}
+.sgw{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}.sgp{background:color-mix(in srgb,var(--yellow) 35%,transparent);color:var(--ochre)}
+.sgd{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}.sgdraft{grid-column:1/-1;margin-top:8px;border-top:1px dashed var(--line);padding-top:16px}.sgdraft h4{display:flex;justify-content:space-between;align-items:center;gap:12px}.sgdraft .t{font-weight:700;margin:0 0 6px}.sgdraft ol{margin:8px 0 0;padding-left:22px;font-size:15px;max-width:90ch}.sgdraft li{margin-bottom:6px}.sgdraft .note{font-size:13.5px;color:var(--soft);margin-top:8px}.sgdraft mark{background:color-mix(in srgb,var(--yellow) 40%,transparent);padding:0 3px;border-radius:3px}.sgcopy{min-height:36px;padding:0 14px;font-size:14px}.sgx{background:color-mix(in srgb,var(--soft) 15%,transparent);color:var(--soft)}.sgt,.sgo{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--ochre)}.sgn{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.sgrate{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.sgrate button{border:0;background:none;border-radius:999px;min-width:44px;min-height:34px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.sgrate button[aria-pressed=true][data-r=M]{background:var(--green);color:#fff}.sgrate button[aria-pressed=true][data-r=CR]{background:var(--red);color:#fff}.sgrate button[aria-pressed=true][data-r=NA]{background:var(--soft);color:#fff}
+.sgrate button:disabled{cursor:default}
+.sgchev{font-size:18px;color:var(--soft);transition:transform .15s;text-align:center}.sgrow.open .sgchev{transform:rotate(90deg)}
+.sgbody{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:10px 30px;padding:4px 0 22px 96px}
+.sgrow.open .sgbody{display:grid}
+.sgbody h4{margin:0 0 6px;font:700 12.5px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.sgbody p{margin:0;font-size:15px}.sgbody ul{margin:0;padding-left:18px;font-size:15px}.sgbody li{margin-bottom:6px}
+.sgbody .grps{border-left:3px solid var(--orange);padding-left:16px}
+.sgbody .wp{margin-top:10px;font-size:14.5px}
+@media(max-width:860px){.sghead{grid-template-columns:64px minmax(0,1fr) 30px}.sghead .sgpill,.sghead .sgrate{grid-column:2}.sghead .sgchev{grid-row:1;grid-column:3}.sgbody{grid-template-columns:1fr;padding-left:0}}
+</style>
+
+<style>
+.alsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 4px}
+.alsum div{padding:16px 18px 16px 0}.alsum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.alsum b{display:block;font:800 38px/1 "Roboto Condensed",sans-serif}.alsum span{font-size:14px;color:var(--soft)}
+.alsum .g b{color:var(--green)}.alsum .r b{color:var(--red)}.alsum .y b{color:var(--ochre)}
+@media(max-width:700px){.alsum{grid-template-columns:1fr 1fr}.alsum div:nth-child(3){border-left:0;padding-left:0}.alsum div:nth-child(n+3){border-top:1px solid var(--line)}}
+.allock{margin-top:30px;padding:18px 0;border-top:3px solid var(--blue);border-bottom:1px solid var(--line)}.allock h2{margin:0 0 6px;font-size:22px}.allock p{margin:0;color:var(--soft);max-width:70ch}#alFull[hidden],#alLocked[hidden]{display:none}.alfind{list-style:none;padding:0;margin:14px 0 0;counter-reset:f}
+.alfind li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line);counter-increment:f}
+.alfind li::before{content:counter(f);width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:800 16px "Roboto Condensed",sans-serif}
+.alfind li::before{grid-row:1/3}.alfind b{font-size:17px;display:block;grid-column:2}.alfind p{grid-column:2;margin:4px 0 0;color:var(--soft);max-width:80ch}
+.alctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 8px}
+.alctl input,.alctl select{font:15px Roboto,sans-serif;min-height:42px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);color:var(--ink)}
+.alsup{font:800 13px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);padding:22px 0 8px;border-bottom:2px solid var(--blue);display:flex;justify-content:space-between}
+.alsup small{text-transform:none;letter-spacing:0;color:var(--soft);font-weight:600}
+.alrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) 130px 190px 120px;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.alrow b{display:block;font-size:16px}.alrow .s{font-size:13.5px;color:var(--soft)}
+.alst{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;justify-self:start;white-space:nowrap}
+.alst.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}.alst.late{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}.alst.odd{background:color-mix(in srgb,var(--yellow) 40%,transparent);color:var(--ochre)}
+.alfu{display:flex;align-items:center;gap:8px;font-size:14px}.alfu input{width:20px;height:20px;accent-color:var(--blue)}
+@media(max-width:860px){.alrow{grid-template-columns:1fr 1fr}.alrow>div:first-child{grid-column:1/-1}}
+</style>
+
+<style>
+.srsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 4px}
+.srsum div{padding:16px 18px 16px 0}.srsum div+div{padding-left:18px;border-left:1px solid var(--line)}
+.srsum b{display:block;font:800 38px/1 "Roboto Condensed",sans-serif}.srsum span{font-size:14px;color:var(--soft)}
+.srsum .g b{color:var(--green)}.srsum .r b{color:var(--red)}.srsum .y b{color:var(--ochre)}
+@media(max-width:700px){.srsum{grid-template-columns:1fr 1fr}.srsum div:nth-child(3){border-left:0;padding-left:0}.srsum div:nth-child(n+3){border-top:1px solid var(--line)}}
+.srctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
+.srctl input{font:15px Roboto,sans-serif;min-height:42px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);color:var(--ink);width:min(280px,100%)}
+table.srg{width:100%;border-collapse:collapse;table-layout:fixed}
+.srg th{font:700 12.5px Roboto,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;padding:10px 4px;border-bottom:2px solid var(--blue);text-align:center;position:sticky;top:84px;background:var(--bg);z-index:1}
+.srg th:first-child,.srg td:first-child{text-align:left;width:34%}
+.srg td{padding:12px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+.srg td:first-child b{display:block;font-size:16px}.srg .tp{font-size:12.5px;color:var(--soft);font-weight:700;margin-left:4px}
+.srg .nt{display:block;font-size:13px;color:var(--ochre);margin-top:4px;line-height:1.35}
+.srd{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:800;text-decoration:none;line-height:1}
+a.srd:hover{outline:3px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+.srd.y{background:var(--green);color:#fff}.srd.p{background:var(--yellow);color:#4a3a00}.srd.n{border:2px solid var(--red);color:var(--red);background:none}
+.srd.y::after{content:"✓"}.srd.p::after{content:"!"}.srd.n::after{content:"–"}
+button.srd{cursor:pointer;font:inherit;font-weight:800;padding:0;border-width:2px;box-sizing:border-box;appearance:none;-webkit-appearance:none}button.srd:disabled{cursor:default}
+.srg .sh{display:none}@media(max-width:700px){.srg .sh{display:inline}.srg .lg{display:none}}.srleg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin:6px 0 0;align-items:center}.srleg .srd{width:22px;height:22px;font-size:11px;vertical-align:middle;margin-right:6px}
+@media(max-width:700px){.srg th{font-size:10.5px;padding:8px 1px;letter-spacing:0}.srg td{padding:10px 1px}.srd{width:24px;height:24px;font-size:12px}.srg th:first-child,.srg td:first-child{width:38%}.srg td:first-child b{font-size:14.5px}.srg .nt{font-size:12px}}
+</style>
+
+<style>.dvg th:first-child,.dvg td:first-child{width:40%}.srleg .dvf{margin-right:6px}.dvf{display:inline-block;min-width:44px;padding:4px 8px;border-radius:999px;font:700 14px Roboto,sans-serif}.dvf.g{background:var(--green);color:#fff}.dvf.y{background:var(--yellow);color:#4a3a00}.dvf.r{border:2px solid var(--red);color:var(--red);padding:2px 6px}.dvf.k{color:var(--soft);font-weight:500}.dvfx{font:800 18px Roboto,sans-serif;color:var(--ink)}.dvpat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 8px}.dvpat div{padding:16px 18px 16px 0}.dvpat b{display:block;font:700 22px "Roboto Condensed",Roboto,sans-serif;color:var(--ochre)}.dvpat span{font-size:14.5px;color:var(--soft);line-height:1.4}@media(max-width:700px){.dvpat{grid-template-columns:1fr}.dvpat div{border-bottom:1px solid var(--line)}.dvpat div:last-child{border-bottom:0}.dvf{min-width:0;padding:3px 6px;font-size:13px}.dvg th:first-child,.dvg td:first-child{width:44%}}</style>
+
+
+
+
+<style>
+.osrnext{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:24px 0 0;padding:14px 0;border-top:3px solid var(--orange);border-bottom:1px solid var(--line)}
+.osrnext .tag{font:800 13px "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ochre)}
+.osrsteps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+.osrsteps li{display:grid;grid-template-columns:52px minmax(0,1fr) 170px;gap:6px 22px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.osrsteps .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 18px "Roboto Condensed",sans-serif}
+.osrsteps b{font-size:18px}.osrsteps p{margin:4px 0 0;color:var(--soft);max-width:70ch}
+.osrsteps .when{font-weight:700;font-size:14.5px;color:var(--soft);padding-top:9px;text-align:right}.osrsteps .when.due{color:var(--ochre)}
+@media(max-width:700px){.osrsteps li{grid-template-columns:46px minmax(0,1fr)}.osrsteps .when{grid-column:2;text-align:left;padding-top:0}}
+.osrprog{display:flex;align-items:center;gap:16px;margin:20px 0 4px;font-weight:700}.osrprog .bar{flex:1;max-width:340px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.osrprog i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.osrlist .row{grid-template-columns:44px 34px minmax(0,1.2fr) minmax(0,1.5fr);align-items:start}
+.osrlist input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue);cursor:pointer}
+.osrlist .num{font:800 20px "Roboto Condensed",sans-serif;color:var(--blue)}
+.osrlist b{font-size:17px}.osrlist .d{color:var(--soft);font-size:15px;display:block;margin-top:3px}
+.osrlist .lk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.osrlist .row.done b{text-decoration:line-through;color:var(--soft)}
+@media(max-width:700px){.osrlist .row{grid-template-columns:40px minmax(0,1fr)}.osrlist .num{display:none}.osrlist .lk{grid-column:2}}
+.crlist .row{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.crlist b{font-weight:600}.crlist a{font-size:15px}
+@media(max-width:700px){.crlist .row{grid-template-columns:1fr}}
+.osrtips{padding-left:20px;max-width:80ch}.osrtips li{margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+.days div{padding:18px 18px 18px 0}.days div+div{padding-left:18px;border-left:1px solid var(--line)}
+.days .dt{font:800 20px "Roboto Condensed",sans-serif;display:block}.days .t{color:var(--soft);font-size:15px;display:block;margin:4px 0 8px}
+.days .past .dt{color:var(--soft)}.days .soon .dt{color:var(--ochre)}
+@media(max-width:800px){.days{grid-template-columns:1fr 1fr}.days div:nth-child(3){border-left:0;padding-left:0}.days div:nth-child(n+3){border-top:1px solid var(--line)}}
+.kit .row{grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr)}.kit span{color:var(--soft);font-size:15px}
+@media(max-width:700px){.kit .row{grid-template-columns:1fr}}
+</style>
+
+
+</main>
+
+<style>footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:14px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}</style>
+<footer><div class="wrap"><span>Grand Rapids Public Schools · Community &amp; Student Affairs · State &amp; Federal Programs</span><span>GRPS Title I Handbook · 2026–27</span></div></footer>
+
+<script>
+{
+const _nil=document.createElement('div');const $=s=>document.querySelector(s)||_nil;
+const PRE='https://docs.google.com/forms/d/1D1gGilTIATtMA7F8U-Buf_5du6n2YeFqsGOB2m2NAk8/viewform';
+
+const guides=[['about','What is Title I?','Start here: a short video and the basics'],['pay','What Title I can pay for','40+ common costs, with examples'],['spend','Before you spend','Five questions, then the pre-authorization form'],['scholars','Choosing scholars','Entrance and exit criteria, every screening window'],['families','Working with families','Annual meeting, compact, plan and the 1%'],['staff','Staff paid with Title I','Activity logs, certifications, duties'],['changes','What changed','Since the 2023 handbook'],['processes','Written processes','What the district commits to, and their status']];
+const gl=g=>g.map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><span>${x[2]}</span><i aria-hidden="true">→</i></a>`).join('');
+$('#homeGuides').innerHTML=gl(guides.slice(1,5));$('#allGuides').innerHTML=gl(guides);
+
+const CAL=[{"m": "February", "p": "assess", "ll": [], "dist": ["Winter MAP and climate data review", "Finalize building data profiles", "Districtwide staffing, programming and materials patterns", "Start long-lead RFPs; post Annual Education Report"], "sch": ["ILT reviews winter MAP", "Root cause and next-year needs: staffing, MTSS, programming, PL, PBIS", "Draft school goals", "Prepare evidence for March budget meeting"], "fx": []}, {"m": "March", "p": "plan", "ll": [], "dist": ["Building budget and needs meetings", "Compare requests to district patterns and MICIP priorities", "Flag gaps for Leadership & Learning"], "sch": ["Review needs before budget meeting", "Bring continue, stop and expand priorities", "WIDA data review"], "fx": []}, {"m": "April", "p": "plan", "ll": ["Quarterly Review 3", "Progress toward MICIP goals: capacity, fidelity, reach, impact", "Reconcile building requests with funding, staffing and priorities", "Approve positions, programs, RFPs, curriculum and PL"], "dist": ["School data review, leader's choice", "Advance RFP, position and curriculum processes"], "sch": ["Spring MAP and state testing"], "fx": []}, {"m": "May", "p": "plan", "ll": [], "dist": ["Launch Title I requirements template", "31a planning sheets; Con App opens"], "sch": ["Compile implementation and outcome evidence", "Begin Title I requirements template"], "fx": []}, {"m": "June", "p": "plan", "ll": ["Quarterly Review 4", "End-of-year district data review", "Confirm goal status and update the District MICIP Portfolio", "Finalize next-year funding, positions and supports", "Decide what principals hear before summer"], "dist": ["Con App and board budget by June 30", "Fiscal closeout", "Title I status and expectations to principals"], "sch": ["Finalize CNA and set goal targets", "PD plan, SW/TA template and family engagement plan to Title I folder"], "fx": [["Jun 30", "Consolidated Application due in NexSys", ""], ["Jun", "Semi-annual time and effort certifications", "#staff"]]}, {"m": "August", "p": "imp", "ll": [], "dist": ["Back-to-school Principal Meeting", "Share MICIP priorities and Continuous Improvement, assessment and PD calendars", "Title I guidance and templates"], "sch": ["Confirm teams and meeting calendar", "Review prior-year data; share goals and PL plan", "Title I meeting, compacts, family plan"], "fx": []}, {"m": "September", "p": "imp", "ll": [], "dist": ["Connect principals to supports using benchmark data", "Fix data access and staffing data", "RAG needs with CAILs; 31a/22b eligibility"], "sch": ["Baseline MAP and WIDA", "Targeted Assistance identification and services", "Tiered behavior and Attendance supports begin"], "fx": []}, {"m": "October", "p": "mon", "ll": ["Quarterly Review 1", "Launch check: is implementation happening?", "Early capacity and fidelity of MICIP strategies", "MAP trends and cross-school patterns", "Resource alignment and early-year spending"], "dist": ["Building MAP results and support needs", "Connect schools to supports", "RAG evaluation and plan to ISD"], "sch": ["Data Review 1: fall MAP", "Root-cause hypotheses", "Check Tier 1 and Tier 2/3 processes"], "fx": [["Oct 15", "Annual Title I meeting held at every Title I school", "#families"]]}, {"m": "November", "p": "mon", "ll": [], "dist": ["Panorama and fall demographic data", "Early next-year implications", "Title I expenditure report"], "sch": ["Panorama, PSAT and MP1 failures", "Adjust culture and climate work"], "fx": [["Nov", "Title I expenditure report", ""]]}, {"m": "December", "p": "mon", "ll": [], "dist": ["First-semester implementation evidence", "Con App amendment prep", "Enrollment projections to Business Office"], "sch": ["Staff feedback on PL, resources and interventions", "Targeted Assistance service review"], "fx": []}, {"m": "January", "p": "eval", "ll": ["Quarterly Review 2", "Semester 1 evaluation of district strategies", "Set goal status: active, maintenance or archive", "Approve Con App amendments and carryover", "Set preliminary next-year funding assumptions"], "dist": ["Climate, Attendance and semester 1 outcomes", "Update district MICIP data story", "Build building data profiles", "Title I allocation estimates to schools"], "sch": ["Winter MAP", "Semester failures and strategy fidelity and reach", "Adjust semester 2 PLC and PD", "Targeted Assistance eligibility check"], "fx": [["Jan", "Semi-annual time and effort certifications", "#staff"]]}];
+const PH={assess:['Assess needs','February'],plan:['Plan','March – June'],imp:['Implement','August – September'],mon:['Monitor and adjust','October – December'],eval:['Evaluate','January']};
+const LV=[['ll','Leadership & Learning Team','Quarterly reviews'],['dist','District','Principal Meeting and Central Office'],['sch','Schools','ILT, PBIS and attendance teams']];
+const nowM=new Date().toLocaleString('en-US',{month:'long'});
+let sel=Math.max(0,CAL.findIndex(x=>x.m==nowM));if(nowM=='July')sel=CAL.findIndex(x=>x.m=='August');
+const cur=sel;
+const cRows=(items)=>items.map(t=>`<li>${t}</li>`).join('');
+function monthHTML(c){let h=LV.map(l=>c[l[0]].length?`<div class="lvrow"><div class="lvh"><b>${l[1]}</b><span>${l[2]}</span></div><ul>${cRows(c[l[0]])}</ul></div>`:'').join('');
+ if(c.fx.length)h+=`<div class="lvrow fx"><div class="lvh"><b>Title I deadlines</b><span>Required every year</span></div><ul>${c.fx.map(f=>`<li><b>${f[0]}</b> · ${f[2]?`<a href="${f[2]}">${f[1]}</a>`:f[1]}</li>`).join('')}</ul></div>`;
+ h+=`<div class="lvrow fx"><div class="lvh"><b>Every week</b><span>Title I-paid staff</span></div><ul><li><a href="#staff">Activity logs</a> due the last working day of the week</li></ul></div>`;return h}
+$('#nowTitle').textContent='Due in '+CAL[cur].m;
+$('#nowList').innerHTML=`<div class="row"><div class="when">${PH[CAL[cur].p][0]}</div><div><b>Schools</b><span class="meta">${CAL[cur].sch.join(' · ')}</span></div></div>`+(CAL[cur].ll.length?`<div class="row"><div class="when hot">L&amp;L</div><div><b>${CAL[cur].ll[0]}</b><span class="meta">${CAL[cur].ll.slice(1).join(' · ')}</span></div></div>`:'')+CAL[cur].fx.map(f=>`<div class="row"><div class="when hot">${f[0]}</div><div><b>${f[1]}<span class="tag">Key date</span></b></div></div>`).join('')+`<div class="row"><div class="when">Weekly</div><div><b>Activity logs for Title I-paid staff</b></div></div>`;
+function cal(){const c=CAL[sel];
+ $('#phases').innerHTML=Object.entries(PH).map(([k,v])=>`<button type="button" data-p="${k}" class="ph${c.p==k?' on':''}" aria-pressed="${c.p==k}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('');
+ $('#mlist').innerHTML=CAL.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i==sel}">${m.m}${i==cur?' <small>now</small>':''}</button>`).join('');
+ $('#mName').textContent=c.m;$('#mPhase').textContent=PH[c.p][0];$('#mTasks').innerHTML=monthHTML(c)}
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.m;cal()}});
+$('#phases').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=CAL.findIndex(x=>x.p==b.dataset.p);cal()}});
+
+const needs=[
+['Low reading and math in every grade','M-STEP 9% ELA, 6% math; NWEA reading 28th, math 25th percentile','Tier 1 with scholar discourse; UFLI Tier 2 three days a week','Title I pays 50% of three full-day kindergarten teachers. Nothing named for grades 1–5.','NWEA and iReady 3x a year; regrouping Dec, Feb, May','y','y','y'],
+['Grades 1 and 2 furthest behind','Reading 20th percentile in both grades; 109 office referrals each','Not named in the plan','Not named','Core Phonics results by grade; group rosters','n','n','y'],
+['Black scholars have the largest gaps','Reading 23rd, math 22nd percentile; 73% of suspensions','Not named in the plan','Not named','Subgroup NWEA each window; suspensions by subgroup','n','n','y'],
+['Chronic absenteeism','57% chronically absent, 26% severely; 22% more at risk','Attendance team meets monthly, but it isn\'t in the plan','Not named','Monthly attendance team notes; family attendance plans','n','n','y'],
+['Behavior and self-management','422 office referrals; self-management near the 10th percentile','PBIS (SOAR), restorative practices, behavior specialist, clinician','The clinician is paid from 31a. The plan doesn\'t say which other behavior roles Title I pays for.','Referrals and suspensions monthly; SST notes','y','p','y'],
+['Family engagement','14% favorable; latest family survey Spring 2023','Title I family nights, Parent/Teacher Committee, ClassDojo','Not named','Agenda, sign-in, evaluation per meeting; 2026–27 survey','y','n','p']];
+$('#needs').innerHTML=needs.map((n,i)=>`<div class="need" id="nd${i}"><button type="button" aria-expanded="false" aria-controls="nd${i}d"><span class="nm">${n[0]}<small>${n[1]}</small></span><span class="track" aria-label="In plan: ${n[5]}, Title I dollars: ${n[6]}, evidence: ${n[7]}"><i class="${n[5]}"></i><i class="${n[6]}"></i><i class="${n[7]}"></i></span></button><div class="det" id="nd${i}d"><div><b>Strategy in the plan</b>${n[2]}</div><div><b>Title I dollars</b>${n[3]}</div><div><b>Evidence to keep</b>${n[4]}</div></div></div>`).join('');
+$('#needs').addEventListener('click',e=>{const b=e.target.closest('.need>button');if(!b)return;const d=b.parentElement;d.classList.toggle('open');b.setAttribute('aria-expanded',d.classList.contains('open'))});
+
+const opts=['Intensify','Continue','Adjust','Stop'];let dec='';
+function seg(){ $('#seg').innerHTML=opts.map(o=>`<button type="button" aria-pressed="${dec==o}" data-o="${o}">${o}</button>`).join('');$('#decOut').textContent=dec?`Marked "${dec}" for this session. In the live version this saves to the Spending Summary.`:'The Business Office will add every other Title I item and amount, and each gets a decision.'}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dec=b.dataset.o;seg()}});
+
+const docs=[];
+const dc={r:'d-red',o:'d-or',g:'d-gr'};
+$('#docs').innerHTML=docs.map(d=>`<div class="row"><b><i class="dot ${dc[d[0]]}"></i>${d[1]}</b><span>${d[2]}</span><span>${d[3]}</span></div>`).join('');
+
+let ans=[],step=0;const Q=[['Is it named in your Title I plan and tied to a need in your CNA?','If not, add it to the plan first.'],['Is it in the approved Title I budget?','Items the Consolidated Application never approved are a common finding.'],['Would a careful person pay this price for this purpose?','Reasonable, necessary and allocable.'],['Will scholars benefit this school year?','Funds must benefit scholars in the current budget year.'],['Is it free of anything on the never list?','Gift cards, raffles, incentives, fundraisers, honor roll.']];
+function stepper(){const el=$('#stepper');const bar=`<div class="prog" aria-hidden="true">${Q.map((q,i)=>`<i class="${i<step||step>=Q.length?'on':''}"></i>`).join('')}</div>`;
+ if(step<Q.length){el.innerHTML=bar+`<p style="color:var(--soft);margin:0 0 6px">Question ${step+1} of ${Q.length}</p><p class="qtext">${Q[step][0]}</p><p class="qhelp">${Q[step][1]}</p><div class="ans">${['Yes','No','Not sure'].map(a=>`<button type="button" data-a="${a}">${a}</button>`).join('')}${step?'<button type="button" data-back="1" style="border:0;color:var(--blue)">← Back</button>':''}</div>`;return}
+ const bad=Q.map((q,i)=>[q,ans[i]]).filter(x=>x[1]!=='Yes');
+ el.innerHTML=bar+(bad.length?`<div class="verdict fix"><h3>Fix this before you request it</h3><ul>${bad.map(x=>`<li><b>${x[0][0]}</b> You answered "${x[1]}". ${x[0][1]}</li>`).join('')}</ul><p>Not sure? Ask State &amp; Federal Programs before you buy.</p><button type="button" class="btn" data-reset="1">Start over</button></div>`:`<div class="verdict"><h3>Ready for pre-authorization</h3><p>Submit the form before you buy, book or promise anything. Then keep, in 04 Title I Spending:</p><ul><li>The approval</li><li>Itemized receipts or the invoice, and proof it arrived or happened</li><li>For a family event: agenda, sign-in, evaluations. Food up to $5 a person under 1 hour, $15 for 1 hour or more.</li><li>For equipment: a label and a line on the inventory</li></ul><p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn go" href="${PRE}">Open the pre-authorization form ↗</a><button type="button" class="btn" data-reset="1">Start over</button></p></div>`)}
+$('#stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.reset){ans=[];step=0}else if(b.dataset.back){step--}else{ans[step]=b.dataset.a;step++}stepper()});
+
+let pt='SW';function ptype(){ $('#ptype').innerHTML=[['SW','Schoolwide'],['TAS','Targeted assistance']].map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${pt==p[0]}">${p[1]}</button>`).join('');
+ $('#pbody').innerHTML=pt=='SW'?`<p><b>Most GRPS Title I schools.</b> Title I upgrades the whole program, so every scholar may benefit from what it buys. You still need written entrance and exit criteria for extra services, and proof you followed them. Staff support the whole plan; there's no separate Title I caseload rule.</p><p style="color:var(--soft)">Worth exploring with the district: combining Title I with state and local money in a schoolwide school, which MDE has templates for.</p>`:`<p><b>Only scholars identified as most at risk are served.</b> What Title I buys is for their services. Title I teachers hold the caseload. Title I paraprofessionals work under a teacher's direct supervision, don't have their own caseload and aren't general classroom aides. Keep pull-out to a minimum; extra learning time is preferred.</p>`}
+$('#ptype').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pt=b.dataset.p;ptype()}});
+
+const an=['What Title I is and how it works at our school','Schoolwide or targeted assistance, and Michigan\'s accountability system','Curriculum, state and local tests, and proficiency levels','How much Title I money the school gets and how it\'s used','The family engagement policy and plan, and how families shape them','The school-parent compact and how families give input','Families\' right to know teacher and paraprofessional qualifications','How families take part in planning and evaluating the program'];
+$('#annual').innerHTML=an.map((a,i)=>`<li><input type="checkbox" id="an${i}"><label for="an${i}">${a}</label></li>`).join('');
+const ac=()=>{const n=document.querySelectorAll('#annual input:checked').length;$('#annualCount').textContent=n==an.length?'All eight covered. Your agenda is complete.':`${n} of 8 covered`};$('#annual').addEventListener('change',ac);ac();
+
+const G='https://docs.google.com/document/d/',F='https://drive.google.com/drive/folders/',S='https://docs.google.com/spreadsheets/d/',DF='https://drive.google.com/file/d/';
+const forms=[['Family events',[['Pre-authorization form','Before any family event, purchase or service',PRE],['Annual meeting sign-in sheet','English; event name and date printed on it',G+'1ARA7zEF0twZTH_wXXKTbv_9GsJydyCUN2PSwTae3AIc/edit'],['Annual meeting sign-in sheet (Spanish)','Hoja de registro',DF+'1sS1r_BGDLd9Gfwd78F1i1Vaz66JWCpKV/view'],['Title I parent survey template','Copy it for event evaluations and the spring survey','https://docs.google.com/forms/d/13OI1MEcuh_F-sJZwVJf2KxxakWHFkYKxXcSIUpNrOFE/viewform']]],
+['Staff time',[['Activity log instructions','How Title I-paid staff log their time',DF+'1wE3w2ghB14MHanib6wZi6tfeZ7uS0nns/view'],['Activity log video','A short walkthrough',DF+'1Z_qZEgZ_WxMpen9D38edCtivutae30E2/view']]],
+['Planning',[['CNA workbook','The district needs assessment workbook',S+'13QpzZD6e_Bqk9Juf6i4CvH_mzhwjThK1/edit'],['CNA resources','Data sets, examples and the MDE rubric',F+'1wHrJVaXymxSOBrQFH8m9jNsbIrfhV_x-'],['Title I schoolwide and targeted plan template','The nine requirements',G+'1MFARsFTs-MlSR54if2xKHnW6kycsrh5f/edit'],['Continuous improvement calendar (one page)','The yearly cycle by month: assess, plan, implement, monitor, evaluate (proposed)','CI_Calendar_High_Level.pdf'],['Continuous improvement calendar by level','What Leadership & Learning, district offices and schools do each month (proposed, Word)','GRPS_CI_Calendar_by_Level.docx']]],
+['Families and compacts',[['Parent and family engagement plan template','MDE template, updated 7/25/19','https://www.michigan.gov/mde/-/media/Project/Websites/mde/OES/Current-Topics/Regional-OSR-Materials/Parent_and_Family_Engagement_Plan_Template.docx'],['GRPS example school-parent compact','Fill-in model with every required element, 2026–27','https://claude.ai/artifact/VPc2sn6hZ8vPDMLJZhfPMX'],['Example school-parent compacts','From the MASFPS principals series',F+'1Dv_00IywiccrCEyhushsBYKuKwgy-Sa7'],['Michigan family engagement framework','Background and tools',F+'1z5lOIV-y4uqJNNyXeWPnCbKnifKUS05T']]],
+['Review',[['MDE On-Site Review materials','Study guides and compliance plan forms','https://www.michigan.gov/mde/services/school-performance-supports/educational-supports/current-topics/regional-on-site-review-materials'],['Title I overview video','For new staff and principals',DF+'11q05JS21Qo3cVjAu0cDzuc2AeNTCOR9i/view']]]];
+$('#formGroups').innerHTML=forms.map(g=>`<div class="fgroup"><h3>${g[0]}</h3>${g[1].map(f=>`<div class="frow"><b>${f[0]}</b><span>${f[1]}</span><a class="open" href="${f[2]}">Open</a></div>`).join('')}</div>`).join('');
+$('#agTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#agTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#agenda').textContent=document.getElementById(b.dataset.a=='night'?'agNight':'agInput').content.textContent;$('#copied').textContent=''});
+$('#copyAgenda').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#agenda').textContent);$('#copied').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('#agenda'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copied').textContent='Selected. Press Ctrl+C or ⌘C.'}});
+
+const ch=[['The law is ESSA','The 2023 handbook said "Every Scholar Succeeds Act" and cited NCLB sections. It\'s the Every Student Succeeds Act; "scholar" stays our word everywhere else.'],['Annual meeting by October 15','Set by MDE\'s current School Study Guide.'],['Food rates for family events','$5 a person for meetings under 1 hour; $15 for 1 hour or more.'],['"Highly qualified" is gone','Teachers meet state certification and licensure; families are told after 4 consecutive weeks with a teacher who doesn\'t.'],['31a and 41 moved into Section 22b','For FY27. Forms titled "31a" will be updated after the district crosswalk.'],['NexSys and GEMS','MEGS+ is now NexSys. Review files go to GEMS as Word, Excel or PDF.'],['CNA aligned to MICIP','GRPS schools complete a CNA and Title I plan aligned to the district MICIP plan.'],['Federal funding is uncertain','The House FY27 proposal would cut Title I-A about 10%. GRPS is planning scenarios and keeping current rules.']];
+$('#changes').innerHTML=ch.map(c=>`<div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)"><b style="font-size:17.5px">${c[0]}</b><span style="color:var(--soft)">${c[1]}</span></div>`).join('');
+
+const wp=[['D2.1','Monitor Title I at schools','Under review','1vZYvi-vFFJGgopyZRkwXgKWDbZxT57_OsQXs_35h3c8'],['D2.1.2','Keep budget requests allowable','Draft','1Q4I9nj3oAPWptdWsFWXDyG_pAf4ITf83yP1Xex0I1I8'],['D2.1.3','School-level decision-making','Draft','1gCzfIGCIOdEPpDo3D3N-y6WKg-2vZNg-Pp0ZfifVNpg'],['D2.1.4','Evaluate programs yearly','Draft','1npv9wWwQxhk4sZSpn4NSgzOi_WcC19cLejj-hAEQgMU'],['D2.1.5','Family engagement policy','Draft','1qy5sVXo8HI6MaCZGEWabYyC3eTGYeX59RJMYR-VhoDc'],['D2.1.7','Families decide the 1% set-aside','Draft','1ERzi5n9Aiu-B0BFQ0QW7L-7vpztan8W5sLS4NvGQrvY'],['D2.10.2','Homeless scholars automatically eligible','Draft','1B5j_VE9LOPMkpwUrZVQf0nPiw_mfA03dUa469JhcNbI'],['D2.10.3','MV liaison and Title I coordinator meet','Draft','1-qESS-8gy6s57eq9awsEuPFTy41YOzRrFSXOb4rzjZw'],['D2.2.1','Private schools in planning','Draft','1_fnRIweb0W4_TUMIu-pI-gGSOkHaMhxI6-hp4nAfomw'],['D3.1','Inventory of federal property','No draft',''],['D3.2','Activity logs and time and effort','No draft','']];
+const wd={'Under review':'d-or','Draft':'d-gy','No draft':'d-red'};
+$('#wp').innerHTML=wp.map(w=>`<div class="row" style="grid-template-columns:90px minmax(0,1.6fr) minmax(0,1fr)"><span class="when">${w[0]}</span>${w[3]?`<a href="${G+w[3]}/edit" style="font-weight:600">${w[1]}</a>`:`<b>${w[1]}</b>`}<span style="color:var(--soft)"><i class="dot ${wd[w[2]]}"></i>${w[2]}</span></div>`).join('');
+
+const ind=[['S1','S1.1.1','Core curriculum aligned to standards','District curriculum maps and pacing','05'],['S1','S1.1.2','Instruction follows the curriculum','Walkthroughs and PLC notes','05'],['S1','S1.1.3','Assessments aligned','Common assessments on the data calendar','05'],['S1','S1.1.4','Data used continually','Monthly data review','05'],['S1','S1.1.5','Extra services aligned to core','Intervention plans, Title team logs','02'],['S1','S1.1.6','Extra learning time','Schedules, rosters, entrance criteria','02'],['S1','S1.2.1','Programs evaluated yearly','Spring decisions on each item','01'],['S1','S1.2.2','Results by subgroup','CNA subgroup analysis','01'],['S2','S2.1','School-level decisions','ILT agendas, minutes, sign-ins','02'],['S2','S2.2','Evidence-based services','Evidence named for each strategy','02'],['S2','S2.3','Allowable services','Pre-authorizations, activity logs, job descriptions','04'],['S2','S2.4','Selection criteria used','Eligibility lists, rosters, exits','05'],['S3','S3.1','PD from CNA data','PL plan tied to findings','02'],['S3','S3.2','PD planned with staff','Planning agenda, sign-in','02'],['S3','S3.3','Sustained PD','PL calendar, agendas, sign-ins','05'],['S4','S4.1','Achievement reported to families','Conference schedule, reports','03'],['S4','S4.2','Compact used yearly','Compact, agenda, sign-in','03'],['S4','S4.3','Family engagement plan','Plan, review agenda, sign-in','03'],['S4','S4.4','Annual meeting by Oct 15','Invitation, agenda, slides, sign-in, evaluations','03'],['S4','S4.5','Families plan and evaluate','Minutes, survey results','03'],['S4','S4.6','Learning at home','Family night agendas, sign-ins','03'],['S4','S4.7','Building families\' capacity','Trainings, Parent University','03'],['S4','S4.8','Families evaluate events','Evaluations','03'],['S4','S4.9','Staff trained to engage families','PL agenda, sign-in','03'],['S4','S4.10','Support services coordinated','Support team minutes, referrals','05'],['S4','S4.11','Community services coordinated','Partner MOUs, referrals','05']];
+const fn={'01':'01 Needs Assessment','02':'02 Title I Plan','03':'03 Family Engagement','04':'04 Title I Spending','05':'05 Monitoring Evidence'};
+let sf='all';const st=[['all','All'],['S1','Teaching and data'],['S2','Leadership'],['S3','Professional learning'],['S4','Families and community']];
+
+const idx=[...guides.map(g=>[g[1],'Guide','#'+g[0],g[2]]),['What Title I can pay for','Guide','#pay','allowable cost buy spend tutoring snacks ipads field trip incentives gift cards counselor'],['Title I video','Video','https://drive.google.com/file/d/11q05JS21Qo3cVjAu0cDzuc2AeNTCOR9i/view','what is title i overview new staff watch'],['What is Title I?','Guide','#about','basics overview schoolwide targeted poverty'],['Pre-authorization form','Form',PRE,'purchase event supplies food family night'],['Food at family events','Rule','#forms','$5 under 1 hour, $15 for 1 hour or more food family night'],['Activity log','Form','#staff','time effort staff'],['Sign-in sheet','Form',G+'1ARA7zEF0twZTH_wXXKTbv_9GsJydyCUN2PSwTae3AIc/edit','annual meeting'],['Annual meeting checklist','Guide','#families','october 15'],['Homeless scholars','Guide','#scholars','eligible automatic mckinney vento'],['Calendar','Page','#calendar','monthly due'],['CNA workbook','Form',S+'13QpzZD6e_Bqk9Juf6i4CvH_mzhwjThK1/edit','needs assessment'],['Title I plan template','Form',G+'1MFARsFTs-MlSR54if2xKHnW6kycsrh5f/edit','schoolwide targeted']];
+const q=$('#q'),hits=$('#hits');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(!v){hits.style.display='none';return}const words=v.split(/\s+/);const r=idx.filter(x=>words.every(w=>(x[0]+' '+x[3]).toLowerCase().includes(w))).slice(0,6);
+ hits.innerHTML=r.length?r.map(x=>`<a href="${x[2]}">${x[0]}<small>${x[1]}</small></a>`).join(''):'<a href="#forms">No match. Browse all forms<small>Forms</small></a>';hits.style.display='block'});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))hits.style.display='none'});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){hits.style.display='none'}});
+
+
+const PAY=[
+['staff','Interventionists, coaches and extra teachers','y','c','In the plan and tied to a CNA need. In targeted assistance, they serve identified scholars only. Time and effort must match the work.','A reading interventionist who runs small groups for scholars below the 25th percentile, or an extra teacher to lower class size in grades with the biggest gaps.'],
+['staff','Paraprofessionals','y','c','Must meet Michigan\'s paraprofessional requirements. In targeted assistance they work under a teacher\'s direct supervision with identified scholars.','A literacy paraprofessional who leads UFLI or phonics groups that the classroom teacher plans and checks.'],
+['staff','A position split across funds','c','c','Each fund pays only its share of the time, and activity logs and certifications show the split.','A 2026–27 GRPS position is split 60% Title I and 40% 31a.'],
+['staff','Stipends for work outside contract hours','y','y','For Title I work in the plan, such as planning family nights or summer data work. Keep the agenda and sign-in.','Teachers paid to plan a family math night, or to score and group scholars during a summer data day.'],
+['staff','Substitutes so teachers can attend PD or plan','y','c','In targeted assistance, for Title I staff.','A substitute so a grade-level team can spend a day looking at NWEA results and regrouping scholars.'],
+['staff','Family liaison or coordinator','y','y','Supports the family engagement plan.','A family liaison who calls families after absences, runs family nights and connects families to resources.'],
+['staff','Principal base salary; district administrators doing districtwide work','n','n','Core costs the district pays anyway.','A principal\'s regular salary, or a central-office director who oversees every school, is paid from general funds.'],
+['time','Before- and after-school, Saturday and summer learning','y','c','Adds to the regular day. In targeted assistance, for identified scholars.','GRPS Extended Day is budgeted from 31a in 2026–27 ($2 million). A school can add Title I tutoring that its plan names.'],
+['time','Tutoring, including high-impact tutoring','y','c','Tied to a need, with progress monitoring. In targeted assistance, for identified scholars.','Small-group tutoring three times a week in the school day, with progress checked every six weeks.'],
+['time','Preschool and early childhood','c','c','Must meet Head Start standards, as the Title I plan template requires.','A preschool classroom or a kindergarten-readiness summer program that meets Head Start standards.'],
+['time','Credit recovery','c','c','In the plan and supplemental. In targeted assistance, for identified scholars.','In GRPS, Edgenuity credit recovery was sent to the Board budget, not Title I (June 2026).'],
+['time','Field trips tied to the curriculum','c','c','Academic purpose, aligned to standards, in the plan. Never as a reward.','In GRPS, curriculum field trips (nature centers, canoe, Immerse) were assigned to Title IV-A for 2026–27.'],
+['time','Transportation for Title I programs','c','c','Only if it isn\'t otherwise available.','A bus home from an after-school tutoring program that scholars couldn\'t otherwise get to.'],
+['child','Counselors, social workers and school-based mental health','y','c','ESSA names these as schoolwide strategies when the CNA shows the need.','A school social worker or counselor whose time goes to the needs the CNA names, such as behavior or attendance.'],
+['child','PBIS, restorative practices and tiered behavior supports','y','c','Coordinated with IDEA early intervening services.','Training staff in restorative circles, or a behavior interventionist who runs check-in/check-out.'],
+['child','Mentoring','y','c','In the plan, with a measurable goal.','An adult mentor program for scholars at risk of failing courses, with a goal such as fewer Ds and Fs.'],
+['child','Attendance supports','c','c','Only when the CNA names attendance as a need and the plan has a strategy.','An attendance specialist, family outreach after absences, or attendance incentives tied to a plan strategy, once the plan names attendance.'],
+['child','Health and social needs, such as clothing or eyeglasses','c','c','A last resort, when no other source pays. Often through the homeless set-aside.','Eyeglasses for a scholar who can\'t see the board, when insurance and community partners can\'t cover them.'],
+['child','College and career preparation, dual enrollment, CTE awareness','y','c','ESSA lists these for secondary schools.','College visits, FAFSA nights, or dual enrollment fees for scholars in a Title I high school.'],
+['fam','Family learning nights with an academic focus','y','y','Agenda, sign-in and evaluation for every event.','A literacy night where families learn how to read with their child and take home books.'],
+['fam','Light refreshments, or a simple meal at mealtime','c','c','Only to remove a barrier to attending.','GRPS rule: up to $5 a person under 1 hour, $15 for 1 hour or more.'],
+['fam','Childcare and transportation so families can attend','y','y','Costs that remove barriers to taking part.','Childcare in the gym during parent-teacher conferences, or bus passes to a family meeting.'],
+['fam','Take-home books and learning kits','y','y','Tied to what scholars are learning.','Books matched to each scholar\'s reading level, or math games families can play at home.'],
+['fam','Interpretation and translation','y','y','So every family can take part.','An interpreter at conferences and family nights, or translating the compact and family engagement plan.'],
+['fam','Décor, T-shirts, giveaways, or paying parents to attend','n','n','Promotional items and payments for attendance aren\'t allowed.','Branded T-shirts, tote bags or a cash raffle for families who come to a meeting.'],
+['pd','Professional learning tied to the plan','y','c','Sustained, not one-time. In targeted assistance, for Title I staff.','A year-long series on small-group reading instruction, with follow-up coaching in classrooms.'],
+['pd','Instructional coaching','y','c','Part of the plan\'s PL strategy.','A math coach who models lessons and meets with teachers each week on scholar work.'],
+['pd','Conference registration and travel','c','c','Tied to the plan, under a travel policy applied the same way to everyone.','Sending a team to a state reading conference whose topic matches the plan\'s reading strategy.'],
+['pd','Training every teacher districtwide on core curriculum','n','n','Usually a district cost, since all schools get it. Supplement, not supplant applies.','In GRPS, districtwide K–12 core reading PD was sent to MDE for an answer before deciding (June 2026).'],
+['pd','Food for staff, including working lunches','n','n','Staff food is not allowable at PD.','Lunch for teachers during a PD day or a data meeting.'],
+['mat','Intervention programs and licenses','y','c','Used, and tied to a need. Unused licenses are a Stop decision.','In GRPS, Lexia Core5 was listed as Title I-funded but wasn\'t being used, so it was not renewed.'],
+['mat','Instructional materials and supplies','y','c','For the plan\'s strategies. In targeted assistance, for Title I services.','Decodable readers for intervention groups, or manipulatives for a math intervention block.'],
+['mat','Classroom technology','c','c','Upgrades the instructional program. In targeted assistance, only for Title I services.','Headphones and devices for a computer-based reading intervention used in small groups.'],
+['mat','Equipment of $5,000 or more per unit','c','c','Capital outlay: needs approval and goes on the federal inventory with a label.','An interactive display or a mobile lab cart over $5,000, approved in advance and tagged.'],
+['mat','Classroom furniture','c','c','Rarely: only when the Title I program itself requires it.','A kidney table for a reading interventionist\'s small groups when the room has none.'],
+['mat','Home internet or personal-use devices','n','n','Not allowable.','Hotspots or laptops that families keep for home use.'],
+['food','Small non-cash awards for performance (a book, a certificate)','c','c','Nominal value, for achievement or effort, not for attending.','A book or certificate for meeting a reading goal.'],
+['food','Gift cards or cash','n','n','No audit trail; treated as cash.','Gift cards for scholars with perfect attendance or for families who attend.'],
+['food','Reward trips, parties, entertainment','n','n','Entertainment costs are unallowable under federal rules (2 CFR 200.438).','A pizza party or trip to a trampoline park for good behavior or attendance.'],
+['food','Raffles, door prizes and fundraisers','n','n','Never allowable.','A door prize drawing at a family night.'],
+['food','Snacks during extended learning time','c','c','Only when the program runs through a mealtime and food is needed to take part.','A simple snack in an after-school program that runs from 3:30 to 5:30.']];
+const CATS=[['all','All'],['staff','Staff and time'],['time','Extra learning time'],['child','Whole child'],['fam','Families'],['pd','Professional learning'],['mat','Materials and technology'],['food','Rewards and food']];
+const VL={y:['Yes','v-y'],c:['Yes, if','v-c'],n:['No','v-n']};
+let pc='all',pp='SW';
+function pay(){ $('#payProg').innerHTML=[['SW','Schoolwide'],['TAS','Targeted assistance']].map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${pp==p[0]}">${p[1]}</button>`).join('');
+ $('#payCats').innerHTML=CATS.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${pc==c[0]}">${c[1]}</button>`).join('');
+ const q=$('#payQ').value.trim().toLowerCase();const list=PAY.filter(r=>(pc=='all'||r[0]==pc)&&(!q||(r[1]+' '+r[4]+' '+r[5]).toLowerCase().includes(q)));
+ let html='',last='';list.forEach(r=>{if(pc=='all'&&!q&&r[0]!=last){html+=`<div class="cathead">${CATS.find(c=>c[0]==r[0])[1]}</div>`;last=r[0]}const v=VL[pp=='SW'?r[2]:r[3]];html+=`<div class="row"><b>${r[1]}</b><span class="v ${v[1]}">${v[0]}</span><span class="why">${r[4]}${r[5]?`<span class="ex">${r[5]}</span>`:''}</span></div>`});
+ $('#payItems').innerHTML=html;$('#payNone').style.display=list.length?'none':'block'}
+$('#payProg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pp=b.dataset.p;pay()}});
+$('#payCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pc=b.dataset.c;pay()}});
+$('#payQ').addEventListener('input',pay);
+const CASES=[['Full-day kindergarten','A schoolwide school uses Title I to pay part of its kindergarten teachers so scholars get a full day instead of a half day. Allowable when the CNA shows low reading and math and the plan names the strategy.'],['A position split between Title I and 31a','Paid 60% Title I and 40% 31a. Allowable because activity logs and certifications show the time matches each fund.'],['Curriculum field trips','Nature center, canoe and community learning trips were moved to Title IV-A for 2026–27, where they fit better.'],['Credit recovery software','Sent to the Board-approved district budget rather than Title I or 31a.'],['Districtwide core reading training','PD for every K–12 teacher on the core reading program went to MDE for an answer first, because training every school on core curriculum is usually a district cost.'],['Licenses nobody uses','Lexia Core5 was on the Title I list but wasn\'t being used, so it was not renewed. That is what a Stop decision looks like.']];
+$('#cases').innerHTML=CASES.map(c=>`<div class="row"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+
+const GD='https://docs.google.com/document/d/',GS='https://docs.google.com/presentation/d/',GX='https://docs.google.com/spreadsheets/d/',DR='https://drive.google.com/file/d/';
+const MDEOSR='https://www.michigan.gov/mde/services/school-performance-supports/educational-supports/current-topics/regional-on-site-review-materials';
+const OSR9=[];
+const CR={d:[],s:[]};
+const DAYS=[['past','Day 1 · Sep 24, 2026','OSR process and District Study Guide',GS+'16H0Hfwq9R3lEqRaaStn60--KO0TwSFLs5TU62QTqQ9s/edit'],['soon','Day 2 · Dec 11, 2026','District Study Guide: Title II, English learners, Title III, Title IV, homeless, federal requirements',GS+'1cSysYw6PeQtbAidScwRd74CeeWLLHo5BiYo53efOp6k/edit'],['','Day 3 · Jan 28, 2027 (virtual)','School Study Guide: teaching, data, leadership',GS+'1dpgOoo4yU2TqQyqR20E3sDTdxUbEF9NAK3Au-F7OfKM/edit'],['','Day 4 · Mar 16, 2027','School Study Guide: professional learning and families',GS+'13dZ-UCRZ1y3_0RfRwxerx4wy32B_1z8wO7D1wWlNTtM/edit']];
+$('#days').innerHTML=DAYS.map(d=>`<div class="${d[0]}"><span class="dt">${d[1]}</span><span class="t">${d[2]}</span><a href="${d[3]}">Slides ↗</a></div>`).join('');
+const KIT={ex:[['District Study Guide examples','Muskegon and Holland, filled in',[['Muskegon',GD+'1q7iQ7dDUQe6YJv6vsesyS23zMUsDVxhcWyylFTePVJw/edit'],['Holland',GD+'1-e-UypqRGZv9YCRYIIiFmbACJ5nAYmOJG52D2VR7pUA/edit']]],['School Study Guide example','Muskegon, filled in',[['Open',GD+'1a5nxPY7dh9mHk2nzuz6LnDLnpnA8IIPhKzJcK7aU6B8/edit']]],['Compliance Plan examples','A complete district plan and school plan',[['District',GD+'16dGJHogZ94J1JNAcS1CtUfYdyNoJ7qaxOw0BgpwTO8Y/edit'],['School',GD+'1Su5xLlkMfjy5s2ABf7m_TT-G7nrEKUkrJtpuLuZP_nc/edit']]],['School presentation example','For the data presentation on review day',[['Open',GS+'1P8612QITGMt6ykSCwaBV6IEfIpk_NzzOCv83okRWjew/edit']]]],
+tpl:[['Curriculum map','Template and an example with the parts MDE looks for',[['Template',GD+'1Zs1CrzgTi1jIWUf1TrmHzt2uNYBOwM14KOxk5Sd1F0M/edit'],['Example',GD+'1gaj5WoZVkxq4zVnyu4boib4nhiTDOrHfcYZCgT_mZls/edit']]],['Agenda','The quickest evidence that a written process happened',[['Template',GD+'1xcpPacAr8Y8XHTOeSpSnTVOC8fe210SDewEVec8F6oE/edit']]],['Program evaluation','For evaluating each program every year',[['Template',GX+'1z13fAQEb3YIMxlP_EfCoqNvAanKORGhYf5xTapy_X1o/edit']]],['Written Processes Collaborative','Shared written processes from Muskegon Area ISD',[['Open','https://sites.google.com/muskegonisd.org/processes/home']]]],
+top:[['English learners and immigrant students','District Study Guide EL indicators 1–2 and homeless indicator 2: a checklist and training for front office staff',[['Checklist',GD+'1c-ZUPV8saDNjIna1d8h8pshQkfOh5lJ33xuj2sneOJk/edit'],['Training',GS+'1kvc7AmfrcdevNOf_xgVMElmEdP4V14QwN347BBDhHtk/edit']]],['Paraprofessional qualifications','Title III indicator 3 write-up and sources',[['Open',GD+'1MimQwTST9ntRAUA2WlSyaFr0iHpQ4_EOU49_Ko6MzRM/edit']]],['Title IV','Presentation from the prep series',[['Open',GS+'1Z7s3Un1VsJfVI_HjKddniih5GogIzWpZQJ5HkBYQZ3Q/edit']]],['McKinney-Vento liaison','MDE memo on liaison requirements (9/2/2025)',[['Open',GD+'1iKVzkZFuWQHqkYI8JHzoG7Rtd0mkql7f/edit']]],['Time and effort','All federal programs, indicator 2: flowchart and guidance',[['Flowchart','https://viewer.diagrams.net/index.html?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Time%20and%20Effort%20Flow%20Chart#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1GvJqDrmJlzJ2eWeHSnjXy-jvsHfWYji2%26export%3Ddownload'],['Guidance',GD+'1lp5Gz8KH-l2A-T104WeGr9XI2E9ojbEVRWWmqkq63xA/edit']]]],
+mde:[['MDE On-Site Review page','Study guides, guides with evidence and explanations, compliance plan forms, purpose statement, glossary, follow-up survey',[['Open',MDEOSR]]],['What to submit in GEMS','MDE\'s list of the nine items (10/18/23)',[['PDF','https://www.michigan.gov/mde/-/media/Project/Websites/mde/OES/Current-Topics/Regional-OSR-Materials/Materials_District_Must_Submit_in_GEMS.pdf']]],['OSR process presentation','The 2026–27 prep series overview',[['Slides',GS+'1JJkFwhV7AJaDMTZC3egMqaTHjoFbvTMj6D8LttVlEWY/edit']]],['All prep series resources','The regional resource page for the series',[['bit.ly/OSR-Resources','https://bit.ly/OSR-Resources']]]]};
+let kt='ex';
+function kit(){ $('#kitTabs').innerHTML=[['ex','Examples'],['tpl','Templates'],['top','By topic'],['mde','MDE materials']].map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${kt==t[0]}">${t[1]}</button>`).join('');
+ $('#kitList').innerHTML=KIT[kt].map(r=>`<div class="row"><div><b>${r[0]}</b><br><span>${r[1]}</span></div><div class="lk" style="display:flex;flex-wrap:wrap;gap:4px 16px">${r[2].map(l=>`<a href="${l[1]}">${l[0]} ↗</a>`).join('')}</div></div>`).join('')}
+$('#kitTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kt=b.dataset.t;kit()}});
+
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEFDATE='2028-04-03';
+let revDate=DEFDATE,dateSet=false,ST={},db=null,usr=null,canW=true,names={},selMs=null,tab='g',flt='all';
+const D=s=>new Date(s+'T12:00:00');const day=864e5;
+const addD=(d,n)=>new Date(d.getTime()+n*day);
+const addBD=(d,n)=>{let x=new Date(d);while(n>0){x=addD(x,1);const w=x.getDay();if(w&&w<6)n--}return x};
+const addM=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
+const fmt=(d,o={month:'short',day:'numeric',year:'numeric'})=>d.toLocaleDateString('en-US',o);
+const fmtM=d=>d.toLocaleDateString('en-US',{month:'short',year:'numeric'});
+function MS(){const R=D(revDate),F=addBD(R,30),C=addBD(F,30);return [
+ {id:'prep',t:'Prep series',a:D('2026-09-24'),b:D('2027-03-16'),txt:'MDE\'s four-day training on the study guides.',todo:['Send the district study guide team to Day 2 (Dec 11) and the school team to Days 3 and 4','Copy the blank study guide templates and start a shared draft','Save the slides in the Title I folder'],},
+ {id:'wp',t:'Written processes final',a:D('2026-12-01'),b:addM(R,-10),txt:'Every required written process adopted, posted and in use, so a full year of evidence exists before the review.',todo:['Finish the processes now being updated','Train principals and Title I staff on each one','Start the evidence folders: agendas, sign-ins and minutes for each process'],go:'#study'},
+ {id:'yr',t:'Evidence year',a:addM(R,-10),b:addM(R,-2),txt:'The year reviewers will look at. Practice has to match the written processes all year.',todo:['Use the agenda template so every meeting shows the topic and discussion','Check activity logs against approved duties each month','Keep each school\'s Title I folder current'],go:'#study'},
+ {id:'contact',t:'MDE contact',a:addM(R,-7),b:addM(R,-5),txt:'Expected window. A consultant calls, a formal letter follows, and the pre-review meeting sets the timeline and deadlines.',todo:['Name the OSR district contact','Confirm the review date here so every date on this page updates','Set check-ins with the consultant'],est:1},
+ {id:'guides',t:'Consensus study guides',a:addM(R,-5),b:addD(R,-42),txt:'District and school teams score each indicator on their own, then agree on one rating and the evidence for it.',todo:['Hold the district consensus meeting','Hold one consensus meeting per school in the review','Record who took part: items 2 and 5'],tab:'g'},
+ {id:'mock',t:'Evidence check',a:addD(R,-56),b:addD(R,-28),txt:'A GRPS mock review: walk each indicator and open the evidence, as a reviewer would.',todo:['Pull every item marked Ready and open the evidence','Fix gaps from MDE\'s common findings','Convert everything to Word, Excel or PDF'],tab:'c'},
+ {id:'gems',t:'GEMS due',a:addD(R,-21),key:1,txt:'All nine items in GEMS. Anything that should have come early won\'t be accepted on review day.',todo:['Upload each item on its own','Check every attachment opens','Send the attendee lists to schools and families'],tab:'g'},
+ {id:'review',t:'On-Site Review',a:R,key:1,txt:'Data presentation, school meetings and walkthroughs, the district meeting, a review of staffing and budget, and an exit meeting with highlights and Change Required items.',todo:['Confirm rooms, attendees and parents','Prepare the school data presentation','Have the staff list by funding source on hand']},
+ {id:'find',t:'Findings arrive',a:F,txt:'Written findings come as a task in GEMS within 30 business days.',todo:['Share findings with schools and stakeholders','Assign an owner to each Change Required item']},
+ {id:'cap',t:'Compliance Plan due',a:C,txt:'Submit the Compliance Plan in GEMS within 30 business days of the task. MDE monitors it with check-ins and follows up the next year.',todo:['Use MDE\'s compliance plan form','Attach evidence for each fix']}]}
+function hq(){const R=D(revDate),now=new Date(),n=Math.ceil((R-now)/day);
+ $('#cdDays').textContent=n>0?n.toLocaleString():'0';$('#cdLbl').textContent=n>0?'days until the On-Site Review':'Review date has passed';
+ $('#cdDate').textContent=(dateSet?'Review: ':'Planning date: ')+fmt(R,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+(dateSet?'':' (spring 2028, exact date not set yet)')+` · GEMS due ${fmt(addD(R,-21),{month:'short',day:'numeric'})}`;
+ const ms=MS(),cur=ms.filter(m=>m.b&&now>=m.a&&now<=m.b),nxt=ms.find(m=>m.a>now);
+ const c=cur[cur.length-1]||nxt;$('#oNowT').textContent=cur.length?cur.map(m=>m.t).join(' + '):'Next: '+nxt.t;
+ $('#oNowX').textContent=c?c.txt:'';
+ const ev=[['Prep series Day 2','2026-12-11'],['Prep series Day 3 (virtual)','2027-01-28'],['Prep series Day 4','2027-03-16']].map(x=>({t:x[0],a:D(x[1])})).concat(ms.map(m=>({t:m.t+(m.b?' begins':''),a:m.a}))).filter(x=>x.a>now).sort((x,y)=>x.a-y.a);const k=ev[0];if(k){const dd=Math.ceil((k.a-now)/day);$('#oNowN').textContent=`Up next: ${k.t}, ${fmt(k.a)} (${dd} day${dd==1?'':'s'})`}
+ if(!selMs)selMs=(cur[cur.length-1]||nxt||ms[0]).id;tl()}
+function tl(){const ms=MS(),now=new Date(),s0=D('2026-09-01'),s1=addD(ms[ms.length-1].a,25),kn=addD(D(revDate),-75),P=d=>{const v=d<kn?(d-s0)/(kn-s0)*58:58+(d-kn)/(s1-kn)*42;return Math.max(1,Math.min(99,v))};
+ let h='<div class="axis"></div>';
+ ms.filter(m=>m.b).forEach(m=>h+=`<div class="span${now>m.b?' done':''}" style="left:${P(m.a)}%;width:${P(m.b)-P(m.a)}%"></div>`);
+ [2027,2028].forEach(y=>h+=`<span class="yr" style="left:${P(D(y+'-01-01'))}%">${y}</span>`);
+ h+=`<div class="today" style="left:${P(now)}%"><span>Today</span></div>`;
+ ms.forEach((m,i)=>{const done=(m.b||m.a)<now;h+=`<button type="button" role="listitem" class="ms ${i%2?'dn':'up'}${done?' done':''}${m.key?' key':''}" style="left:${P(m.a)}%" data-m="${m.id}" aria-pressed="${selMs==m.id}"><span class="pt"></span><span class="t">${m.t}</span><span class="d">${m.b?fmtM(m.a)+' – '+fmtM(m.b):fmt(m.a,{month:'short',day:'numeric',year:'numeric'})}${m.est?' (expected)':''}</span></button>`});
+ $('#tl').innerHTML=h;
+ const m=ms.find(x=>x.id==selMs);const st=(m.b||m.a)<now?'Done':now>=m.a?'Happening now':`In ${Math.ceil((m.a-now)/day)} days`;
+ $('#tlDet').innerHTML=`<div><h3>${m.t}</h3><div class="when">${m.b?fmt(m.a)+' to '+fmt(m.b):fmt(m.a)} · ${st}</div><p>${m.txt}</p>${m.tab?`<a class="more" href="#review" data-tab="${m.tab}">Open in the tracker</a>`:''}${m.go?`<a class="more" href="${m.go}">Open the study guides</a>`:''}</div><ul>${m.todo.map(t=>`<li>${t}</li>`).join('')}</ul>`}
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('.ms');if(b){selMs=b.dataset.m;tl()}});
+$('#tlDet').addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a){e.preventDefault();tab=a.dataset.tab;trk();document.getElementById('trkTabs').scrollIntoView({behavior:'smooth',block:'center'})}});
+function ITEMS(){return{
+ g:OSR9.map((r,i)=>({id:'g'+i,k:'Item '+(i+1),t:r[0],d:r[1],l:r[2]})),
+ i:ind.map(r=>({id:'i-'+r[1],k:r[1],t:r[2],d:r[3]+' · '+fn[r[4]]})),
+ c:[...CR.s.map((r,i)=>({id:'cs'+i,k:'School',t:r[0],d:'',l:[[r[2],r[1]]]})),...CR.d.map((r,i)=>({id:'cd'+i,k:'District',t:r[0],d:'',l:[[r[2],r[1]]]}))],
+ d:[['Identifying Title I scholars','WP 1.6, updated November 2026'],['Parent and family engagement','District and school plans, compact'],['Time and effort','Activity logs and certifications'],['Curriculum for every core subject','Maps and pacing aligned to standards'],['English learners and immigrant students','Identification and services'],['Homeless scholars','Needs assessment, liaison, set-aside'],['Professional learning needs assessment','PD plan tied to needs'],['Title I program evaluation','Spring decisions on each item'],['Title III evaluation','Yearly effect on English learners'],['Title IV consultation','Stakeholders, including families']].map((r,i)=>({id:'wp'+i,k:'Process',t:r[0],d:r[1]}))}}
+const TABS=[['g','GEMS items'],['c','Common findings']],SL=['Not started','In progress','Ready'];
+function stat(id){return(ST[id]&&ST[id].s)||0}
+function trk(){const all=ITEMS(),list=all[tab];
+ $('#trkTabs').innerHTML=TABS.map(t=>{const L=all[t[0]],r=L.filter(x=>stat(x.id)==2).length;return `<button type="button" data-t="${t[0]}" aria-pressed="${tab==t[0]}">${t[1]} <small>${r}/${L.length}</small></button>`}).join('');
+ $('#trkFilter').innerHTML=[['all','All'],['0','Not started'],['1','In progress'],['2','Ready']].map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${flt==f[0]}">${f[1]}</button>`).join('');
+ const cnt=[0,0,0];list.forEach(x=>cnt[stat(x.id)]++);
+ $('#trkSum').innerHTML=`<i style="width:${cnt[2]/list.length*100}%;background:var(--green)"></i><i style="width:${cnt[1]/list.length*100}%;background:var(--yellow)"></i>`;
+ const rows=list.filter(x=>flt=='all'||stat(x.id)==+flt);
+ $('#trkList').innerHTML=`<p class="trklegend">${cnt[2]} ready · ${cnt[1]} in progress · ${cnt[0]} not started${tab=='c'?' · Source: MDE\'s list of common Change Required items, On Site Review Process presentation, 2026–27 prep series (<a href="https://docs.google.com/presentation/d/1JJkFwhV7AJaDMTZC3egMqaTHjoFbvTMj6D8LttVlEWY/edit">slides ↗</a>)':''}</p>`+(rows.length?rows.map(x=>{const v=ST[x.id]||{},s=v.s||0,who=v.by&&names[v.by]?names[v.by]:'',when=v.at?fmt(new Date(v.at),{month:'short',day:'numeric'}):'';
+  return `<div class="row"><button type="button" class="st st${s}" data-id="${x.id}" ${canW?'':'disabled'} aria-label="Status: ${SL[s]}. Change">${SL[s]}</button><div><span class="k">${esc(x.k)}</span><b>${esc(x.t)}</b>${x.d||x.l?`<span class="d">${esc(x.d)}${x.l&&x.l.length?(x.d?' · ':'')+x.l.map(l=>`<a href="${l[1]}">${l[0]}${l[1][0]=='#'?'':' ↗'}</a>`).join(' · '):''}</span>`:''}</div><label class="own"><span style="position:absolute;left:-9999px">Owner for ${esc(x.t)}</span><input data-id="${x.id}" value="${esc(v.o||'')}" placeholder="Owner" ${canW?'':'disabled'}>${when?`<small>Updated ${when}${who?' by '+esc(who):''}</small>`:''}</label></div>`}).join(''):'<p style="color:var(--soft)">Nothing here.</p>');
+ const tot=[...all.g,...all.c],rd=tot.filter(x=>stat(x.id)==2).length,p=Math.round(rd/tot.length*100);
+ $('#ringPct').textContent=p+'%';$('#ringVal').style.strokeDashoffset=314.16*(1-p/100)}
+$('#trkTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;flt='all';trk()}});
+$('#trkFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;trk()}});
+async function save(id,patch){const v={...(ST[id]||{}),...patch,at:new Date().toISOString()};try{const me=usr&&await usr.id();if(me)v.by=me}catch(_){}
+ ST[id]=v;trk();
+ if(db){try{await db.collection('osrItems').doc(id).set(v)}catch(e){if(e&&e.code==='invalid_argument'){canW=false;$('#syncNote').textContent='You can view this tracker but not change it. Ask the Title I Office for Contributor access.';trk()}else $('#syncNote').textContent='Couldn\'t save that change. Try again.'}}
+ else{try{localStorage.setItem('grps-osr',JSON.stringify(ST))}catch(_){}}}
+$('#trkList').addEventListener('click',e=>{const b=e.target.closest('.st');if(b&&canW){const id=b.dataset.id;save(id,{s:(stat(id)+1)%3})}});
+$('#trkList').addEventListener('change',e=>{const i=e.target.closest('input[data-id]');if(i&&canW){const v=i.value.trim().slice(0,80);if(v!==((ST[i.dataset.id]||{}).o||''))save(i.dataset.id,{o:v})}});
+$('#saveDate').addEventListener('click',async()=>{const v=$('#revDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;revDate=v;dateSet=true;selMs=null;hq();if(db){try{await db.doc('osr/settings').set({reviewDate:v,at:new Date().toISOString()})}catch(_){$('#syncNote').textContent='Couldn\'t save the date.'}}});
+async function resolveNames(){if(!usr)return;const ids=[...new Set(Object.values(ST).map(v=>v.by).filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;try{const ps=await usr.profiles(ids);ids.forEach(i=>names[i]=(ps[i]&&ps[i].name)||'Someone');trk()}catch(_){}}
+function osrInit(){
+ try{ST=JSON.parse(localStorage.getItem('grps-osr')||'{}')}catch(_){}
+ hq();trk();$('#syncNote').textContent='Connecting to the shared tracker…';
+ if(!window.claude||!claude.use){$('#syncNote').textContent='Saved in this browser only.';return}
+ (async()=>{db=await claude.use('db');usr=await claude.use('user');
+  if(!db){$('#syncNote').textContent='Sign in to see the shared tracker. Changes here are saved in this browser only.';return}
+  if(usr){try{if(await usr.can('data.write')===false)canW=false}catch(_){}try{if(await usr.canEdit())$('#setDate').hidden=false}catch(_){}}
+  $('#revDate').value=revDate;
+  let t=setTimeout(()=>$('#syncNote').textContent='The shared tracker can\'t be reached yet. Showing what\'s saved here.',10000);
+  ST={};trk();TM={};schools=[];teams();teamSub();sgSub();alSub();srSub();
+  db.collection('osrItems').onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('#syncNote').textContent=canW?'Shared tracker: everyone with access sees the same status.':'View only. Ask the Title I Office for Contributor access to update it.'}
+   const n={};snap.docs.forEach(d=>{const v=d.data();if(v)n[d.id]={s:[0,1,2].includes(v.s)?v.s:0,o:typeof v.o=='string'?v.o:'',by:typeof v.by=='string'?v.by:'',at:typeof v.at=='string'?v.at:''}});ST=n;trk();resolveNames()},e=>{clearTimeout(t);$('#syncNote').textContent='The shared tracker isn\'t available right now.'});
+  db.doc('osr/settings').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v.reviewDate||'')){revDate=v.reviewDate;dateSet=true;$('#revDate').value=revDate;hq()}},()=>{});
+ })()}
+
+
+const TEAMS={
+ dsg:{n:'District Study Guide team',item:'Item 2',why:'The people who score the District Study Guide together and agree on one rating. MDE wants a broad mix: leaders, principals, teachers, funded staff and parents.',seats:[
+  ['supt','Superintendent or designee',1,'Signs off on the consensus'],['cao','Chief academic or curriculum lead',1,'Curriculum and instruction indicators'],['cfo','Business office / CFO',1,'Budget, staffing and time and effort'],['t1','Title I director',1,'Title I, Part A'],['sfp','State and federal programs (Titles II and IV)',1,'Professional learning and Title IV'],['el','English learner / bilingual director',1,'EL and Title III indicators'],['mv','Homeless liaison (McKinney-Vento)',1,'Homeless indicators'],['sped','Special education director',0,'Coordination with IDEA'],['pe','Elementary principal',1,'At least one per level'],['pm','Middle school principal',1,''],['ph','High school principal',1,''],['te','Elementary teacher',1,''],['ts','Secondary teacher',1,''],['fs','Staff member paid with federal funds',1,'Interventionist, coach or paraprofessional'],['par','Parents',1,'Parents of scholars served by Title I'],['isd','Kent ISD or private school partner',0,'If they take part in services']]},
+ dm:{n:'District meeting',item:'Item 3',why:'Who sits at the table on review day for the district meeting. MDE names these roles.',seats:[
+  ['contact','OSR district contact',1,'Coordinates the whole review'],['supt','Superintendent or designee',1,''],['t1','Title I director',1,''],['t2','Title II lead',1,''],['t3','Title III / EL lead',1,''],['t4','Title IV lead',1,''],['mv','Homeless liaison',1,''],['cfo','Business manager',1,'Staffing, FTEs and budget questions'],['prin','Building principals',1,'From the schools in the review']]},
+ sch:{n:'School teams',item:'Items 5 and 6',why:'Each school in the review needs a School Study Guide team and a list of who attends its school meeting. MDE expects every staff member paid with the funds being reviewed.',seats:[
+  ['prin','Principal',1,''],['sit','School improvement team members',1,'Two or three'],['tch','Classroom teachers',1,'Different grades'],['fund','Every staff member paid with Title I',1,'Check the staff list by funding source'],['par','Parents of scholars served',1,'At least two'],['fam','Family engagement staff',0,'FSS, liaison or community school coordinator']]}};
+let team='dsg',TM={},schools=[],curSch='';
+const slug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+function tkey(id){return team=='sch'?'sch-'+slug(curSch)+'-'+id:team+'-'+id}
+function teams(){const T=TEAMS[team];
+ $('#teamTabs').innerHTML=Object.entries(TEAMS).map(([k,v])=>`<button type="button" data-t="${k}" aria-pressed="${team==k}">${v.n}</button>`).join('');
+ $('#teamWhy').innerHTML=`<b>${T.item}.</b> ${T.why}`;
+ const sp=$('#schoolPick');sp.hidden=team!='sch';
+ if(team=='sch'){$('#schoolSel').innerHTML=schools.length?schools.map(x=>`<option${x==curSch?' selected':''}>${esc(x)}</option>`).join(''):'<option value="">Add a school first</option>';if(!curSch&&schools.length)curSch=schools[0]}
+ const off=team=='sch'&&!curSch;
+ const req=T.seats.filter(x=>x[2]),full=req.filter(x=>((TM[tkey(x[0])]||{}).v||'').trim()).length;
+ $('#teamCount').textContent=off?'':`${full} of ${req.length} required seats filled`;$('#teamBar').style.width=off?0:(full/req.length*100)+'%';
+ $('#seats').innerHTML=off?'<p style="color:var(--soft)">Add the first school in the review above.</p>':T.seats.map(x=>{const v=(TM[tkey(x[0])]||{}).v||'';return `<div class="seat${v.trim()?' full':''}"><span class="ck"></span><div><b>${x[1]}</b>${x[2]?'<span class="req">Required</span>':''}${x[3]?`<span class="hint">${x[3]}</span>`:'<span class="hint"></span>'}</div><input data-k="${x[0]}" value="${esc(v)}" placeholder="Name, title (separate several with ;)" aria-label="${x[1]}" ${canW?'':'disabled'}></div>`}).join('')}
+$('#teamTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;$('#teamCopied').textContent='';teams()}});
+$('#seats').addEventListener('change',async e=>{const i=e.target.closest('input[data-k]');if(!i||!canW)return;const k=tkey(i.dataset.k),v=i.value.trim().slice(0,300);if(v===((TM[k]||{}).v||''))return;TM[k]={v};teams();
+ if(db){try{await db.collection('osrTeam').doc(k).set({v,at:new Date().toISOString()})}catch(_){$('#syncNote').textContent='Couldn\'t save that name. Try again.'}}else{try{localStorage.setItem('grps-osrteam',JSON.stringify(TM))}catch(_){}}});
+$('#schoolSel').addEventListener('change',e=>{curSch=e.target.value;teams()});
+async function addSchool(v){if(!v||schools.includes(v))return;schools=[...schools,v].sort();teams();if(typeof sgRender=='function')sgRender();
+ if(db){try{await db.doc('osr/schools').set({list:schools})}catch(_){}}else{try{localStorage.setItem('grps-osrsch',JSON.stringify(schools))}catch(_){}}}
+$('#schoolAdd').addEventListener('click',()=>{const v=$('#schoolNew').value.trim().slice(0,60);if(!v)return;curSch=v;$('#schoolNew').value='';addSchool(v);teams()});
+$('#teamCopy').addEventListener('click',async()=>{const T=TEAMS[team];if(team=='sch'&&!curSch)return;
+ const lines=[];T.seats.forEach(x=>{const v=((TM[tkey(x[0])]||{}).v||'').trim();if(v)v.split(';').map(p=>p.trim()).filter(Boolean).forEach(p=>lines.push(`${p} — ${x[1]}`))});
+ const txt=`GRPS ${T.n}${team=='sch'?': '+curSch:''}\n`+lines.join('\n');
+ try{await navigator.clipboard.writeText(txt);$('#teamCopied').textContent=`Copied ${lines.length} names. Paste into a Word document, save as PDF and upload to GEMS.`}catch(_){$('#teamCopied').textContent='Copy didn\'t work in this browser. Select the names above instead.'}});
+function teamInit(){try{TM=JSON.parse(localStorage.getItem('grps-osrteam')||'{}');schools=JSON.parse(localStorage.getItem('grps-osrsch')||'[]')}catch(_){}teams()}
+function teamSub(){db.collection('osrTeam').onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const v=d.data();if(v&&typeof v.v=='string')n[d.id]={v:v.v}});TM=n;teams()},()=>{});
+ db.doc('osr/schools').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&Array.isArray(v.list)){schools=v.list.filter(x=>typeof x=='string').slice(0,60);if(!schools.includes(curSch))curSch=schools[0]||'';if(!schools.includes(sgSch))sgSch=schools[0]||'';teams();sgRender()}},()=>{})}
+
+const WPU=id=>'https://docs.google.com/document/d/'+id+'/edit';
+const WPST={d:['Draft ready to review','sgd'],x:['Not applicable','sgx'],w:['Written','sgw'],p:['Partly written','sgp'],t:['Template only','sgt'],n:['No process yet','sgn'],o:['Older version only','sgo']};
+const SG={d:[],s:[]};
+
+const KEY='';
+const DRAFT={};
+function draftText(id){const d=DRAFT[id];return `Grand Rapids Public Schools\n${d.t}\n\nIdentifier\nTitle: ${id}\nDistrict Study Guide: ${id}\n\nPurpose\n${d.p}\n\nKey\n${KEY}\n\nProcess\n${d.s.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nEvidence\n${d.e}\n\nDRAFT for the Written Processes Team. Confirm every bracketed item before adopting.`}
+
+let sgT='d',sgF='all',sgQv='',sgSch='',SR={},sgOpen=new Set();
+const sgKey=id=>(sgT=='d'?'d-':'sch-'+slug(sgSch)+'-')+id.replace(/[^A-Za-z0-9.]/g,'-');
+function sgItems(){return SG[sgT].flatMap(s=>s.items.map(i=>({sec:s,i})))}
+
+const hl=t=>t.replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+function draftHTML(id){const d=DRAFT[id];return `<div class="sgdraft"><h4><span>Draft written process for ${id}</span><button type="button" class="btn sgcopy" data-copy="${id}">Copy draft</button></h4><p class="t">${d.t}</p><p>${d.p}</p><ol>${d.s.map(x=>`<li>${hl(x)}</li>`).join('')}</ol><p class="note"><b>Evidence:</b> ${d.e}. Built from GRPS's D2.1.1 and D2.1.2, Policy 7175 and the older GRPS processes. <mark>Highlighted</mark> items need the team to confirm. Copy it into the GRPS template, then review it at a Written Processes meeting.</p><span class="cpmsg" aria-live="polite" style="font-size:14px;color:var(--green);font-weight:700"></span></div>`}
+function sgRender(){
+ $('#sgTabs').innerHTML=[['d','District Study Guide'],['s','School Study Guide']].map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${sgT==t[0]}">${t[1]}</button>`).join('');
+ $('#sgSchoolWrap').hidden=sgT!='s';
+ if(sgT=='s'){if(!sgSch&&schools.length)sgSch=schools[0];$('#sgSchool').innerHTML=schools.length?schools.map(x=>`<option${x==sgSch?' selected':''}>${esc(x)}</option>`).join(''):'<option value="">Add a school to rate</option>'}
+ const F=sgT=='d'?[['all','All'],['need','Needs a written process'],['draft','Drafts to review'],['un','Not rated'],['CR','Change required']]:[['all','All'],['un','Not rated'],['CR','Change required']];
+ if(!F.find(f=>f[0]==sgF))sgF='all';
+ $('#sgFilter').innerHTML=F.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${sgF==f[0]}">${f[1]}</button>`).join('');
+ const all=sgItems(),rate=x=>(SR[sgKey(x.i[0])]||{}).r||'';
+ const M=all.filter(x=>rate(x)=='M').length,CRn=all.filter(x=>rate(x)=='CR').length,un=all.filter(x=>!rate(x)).length;
+ if(sgT=='d'){const w=all.filter(x=>x.i[5][2]=='w').length,need=all.filter(x=>!['w','x'].includes(x.i[5][2])).length;
+  $('#sgSum').innerHTML=`<div class="g"><b>${w}</b><span>indicators with a written GRPS process</span></div><div class="y"><b>${need}</b><span>still need a process written or finished</span></div><div class="g"><b>${M}</b><span>rated Meets</span></div><div class="r"><b>${CRn}</b><span>rated Change required · ${un} not rated</span></div>`}
+ else $('#sgSum').innerHTML=`<div><b>${all.length}</b><span>indicators</span></div><div class="g"><b>${M}</b><span>rated Meets${sgSch?' at '+esc(sgSch):''}</span></div><div class="r"><b>${CRn}</b><span>rated Change required</span></div><div class="y"><b>${un}</b><span>not rated yet</span></div>`;
+ const q=sgQv.toLowerCase();
+ const ok=x=>(sgF=='all'||(sgF=='un'&&!rate(x))||(sgF=='CR'&&rate(x)=='CR')||(sgF=='need'&&!['w','x'].includes(x.i[5][2]))||(sgF=='draft'&&!!DRAFT[x.i[0]]))&&(!q||(x.i.slice(0,4).join(' ')+' '+x.i[4].map(e=>e[0]).join(' ')+' '+x.sec.t).toLowerCase().includes(q));
+ const canRate=canW&&(sgT=='d'||!!sgSch);
+ let h='';SG[sgT].forEach(sec=>{const its=sec.items.filter(i=>ok({sec,i}));if(!its.length)return;
+  h+=`<div class="sgsec"><span>${sec.t}</span><small>${its.length} indicator${its.length>1?'s':''}${sec.na?' · confirm whether GRPS has this program':''}</small></div>`;
+  its.forEach(i=>{const k=sgKey(i[0]),r=(SR[k]||{}).r||'',wp=i[5]||null,ps=wp?WPST[wp[2]]:null,open=sgOpen.has(i[0]);
+   h+=`<div class="sgrow${open?' open':''}" data-id="${i[0]}"><div class="sghead" role="button" tabindex="0" aria-expanded="${open}"><span class="id">${i[0]}</span><div><b>${i[1]}</b><span class="off">${i[2]}</span></div>${ps?`<span class="sgpill ${ps[1]}">${ps[0]}</span>`:'<span></span>'}<span class="sgrate" role="group" aria-label="Rating for ${i[0]}">${['M','CR','NA'].map(v=>`<button type="button" data-r="${v}" aria-pressed="${r==v}" ${canRate?'':'disabled'}>${v=='NA'?'N/A':v}</button>`).join('')}</span><span class="sgchev" aria-hidden="true">›</span></div>
+   <div class="sgbody"><div><h4>MDE's wording</h4><p>${i[2]}</p></div><div><h4>Evidence MDE looks for</h4><p>${i[3]}</p></div><div class="grps"><h4>GRPS evidence</h4><ul>${i[4].map(e=>`<li>${e[1]?`<a href="${e[1]}">${e[0]}${e[1][0]=='#'?'':' ↗'}</a>`:e[0]}</li>`).join('')}</ul>${wp&&wp[0]?`<div class="wp">Written process: ${wp[1]?`<a href="${WPU(wp[1])}">${wp[0]} ↗</a>`:wp[0]} · ${ps[0]}${wp[3]?` · <a href="${WPU(wp[3])}">latest agenda ↗</a>`:''}</div>`:''}</div>${DRAFT[i[0]]?draftHTML(i[0]):''}</div></div>`})});
+ $('#sgList').innerHTML=h||'<p style="color:var(--soft);margin-top:18px">Nothing matches.</p>'}
+$('#sgTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sgT=b.dataset.t;sgOpen.clear();sgRender()}});
+$('#sgFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sgF=b.dataset.f;sgRender()}});
+$('#sgQ').addEventListener('input',e=>{sgQv=e.target.value.trim();sgRender()});
+$('#sgSchool').addEventListener('change',e=>{sgSch=e.target.value;sgRender()});
+$('#sgAdd').addEventListener('click',()=>{const v=$('#sgNew').value.trim().slice(0,60);if(v){addSchool(v);sgSch=v;$('#sgNew').value='';sgRender()}});
+$('#sgList').addEventListener('click',async e=>{const cp=e.target.closest('[data-copy]');if(cp){e.stopPropagation();const m=cp.closest('.sgdraft').querySelector('.cpmsg');try{await navigator.clipboard.writeText(draftText(cp.dataset.copy));m.textContent='Copied. Paste it into the GRPS template.'}catch(_){m.textContent='Copy didn\'t work here. Select the text above instead.'}return}
+ const rb=e.target.closest('.sgrate button');const row=e.target.closest('.sgrow');if(!row)return;
+ if(rb){if(rb.disabled)return;const k=sgKey(row.dataset.id),cur=(SR[k]||{}).r||'',v=rb.dataset.r==cur?'':rb.dataset.r;SR[k]={r:v};sgRender();
+  if(db){try{await db.collection('osrSG').doc(k).set({r:v,at:new Date().toISOString()})}catch(_){}}else{try{localStorage.setItem('grps-osrsg',JSON.stringify(SR))}catch(_){}}return}
+ if(e.target.closest('a'))return;
+ if(e.target.closest('.sghead')){const id=row.dataset.id;sgOpen.has(id)?sgOpen.delete(id):sgOpen.add(id);sgRender()}});
+$('#sgList').addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList.contains('sghead')){e.preventDefault();e.target.click()}});
+function sgInit(){try{SR=JSON.parse(localStorage.getItem('grps-osrsg')||'{}')}catch(_){}sgRender()}
+function sgSub(){SR={};sgRender();db.collection('osrSG').onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const v=d.data();if(v&&['M','CR','NA',''].includes(v.r))n[d.id]={r:v.r}});SR=n;sgRender()},()=>{})}
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sgt]');if(a){sgT=a.dataset.sgt;sgOpen.clear();sgRender()}});
+
+let AL=[],ALSUM=null,alCan=false;
+let AL_ASOF='2026-12-06';
+let alF='all',alQv='',alFu='all',FU={};
+function alWeekStart(){const d=new Date(AL_ASOF+'T12:00:00');const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.toISOString().slice(0,10)}
+function alStat(x){if(x.odd)return['odd','Check file'];return x.mod>alWeekStart()?['ok','Updated this week']:['late','Not since '+new Date(x.mod+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})]}
+function alRender(){const ws=alWeekStart();
+ $('#alFull').hidden=!alCan;$('#alLocked').hidden=alCan;
+ if(!alCan){const S=ALSUM;$('#alSum').innerHTML=S?`<div><b>${+S.total||0}</b><span>staff required to log</span></div><div class="g"><b>${+S.ok||0}</b><span>logs updated this week</span></div><div class="r"><b>${+S.late||0}</b><span>not updated this week</span></div><div class="y"><b>${+S.odd||0}</b><span>log file to check</span></div>`:'';$('#alAsOf').textContent=S&&/^\d{4}-\d{2}-\d{2}$/.test(S.asOf||'')?`Snapshot of the drive on ${new Date(S.asOf+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`:'';return}
+ const ok=AL.filter(x=>alStat(x)[0]=='ok').length,late=AL.filter(x=>alStat(x)[0]=='late').length,odd=AL.filter(x=>x.odd).length,fu=AL.filter(x=>FU[x.id]).length;
+ $('#alSum').innerHTML=`<div><b>${AL.length}</b><span>staff required to log</span></div><div class="g"><b>${ok}</b><span>logs updated this week</span></div><div class="r"><b>${late}</b><span>not updated this week</span></div><div class="y"><b>${odd}</b><span>log file to check · ${fu} followed up</span></div>`;
+ $('#alAsOf').textContent=`Snapshot of the drive on ${new Date(AL_ASOF+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. This week began ${new Date(ws+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}.`;
+ $('#alF').innerHTML=[['all','All'],['late','Not updated'],['ok','Updated'],['fu','Not followed up']].map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${alF==f[0]}">${f[1]}</button>`).join('');
+ const funds=[...new Set(AL.map(x=>x.fund))].sort();
+ $('#alFund').innerHTML=`<option value="all">All funding</option>`+funds.map(f=>`<option${alFu==f?' selected':''}>${esc(f)}</option>`).join('');
+ const q=alQv.toLowerCase();
+ const L=AL.filter(x=>{const s=alStat(x)[0];return(alF=='all'||(alF=='late'&&s!='ok')||(alF=='ok'&&s=='ok')||(alF=='fu'&&s!='ok'&&!FU[x.id]))&&(alFu=='all'||x.fund==alFu)&&(!q||(x.n+' '+x.bld+' '+x.sup+' '+x.pos).toLowerCase().includes(q))});
+ const by={};L.forEach(x=>(by[x.sup]=by[x.sup]||[]).push(x));
+ $('#alList').innerHTML=Object.keys(by).sort().map(s=>{const g=by[s],lt=g.filter(x=>alStat(x)[0]!='ok').length;return `<div class="alsup"><span>Supervisor: ${esc(s)}</span><small>${g.length} staff${lt?' · '+lt+' not updated':''}</small></div>`+g.map(x=>{const st=alStat(x);return `<div class="alrow"><div><b>${esc(x.n)}</b><span class="s">${esc(x.pos)}</span></div><div><span class="s">${esc(x.bld)}</span><br><span class="s">${esc(x.fund)}${x.note?' · '+esc(x.note):''}</span></div><span class="alst ${st[0]}">${st[1]}</span><label class="alfu"><input type="checkbox" data-fu="${x.id}" ${FU[x.id]?'checked':''} ${canW?'':'disabled'}> Followed up</label><a href="https://drive.google.com/file/d/${x.id}/view">Open log ↗</a></div>`}).join('')}).join('')||'<p style="color:var(--soft)">Nothing matches.</p>'}
+$('#alF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){alF=b.dataset.f;alRender()}});
+$('#alQ').addEventListener('input',e=>{alQv=e.target.value.trim();alRender()});
+$('#alFund').addEventListener('change',e=>{alFu=e.target.value;alRender()});
+$('#alList').addEventListener('change',async e=>{const c=e.target.closest('[data-fu]');if(!c||!canW)return;const id=c.dataset.fu;FU[id]=c.checked;alRender();
+ if(db){try{await db.doc('restricted/staff').collection('follow').doc(id.replace(/[^A-Za-z0-9_-]/g,'-')).set({f:c.checked,at:new Date().toISOString()})}catch(_){}}});
+function alInit(){alRender()}
+function alSub(){alRender();
+ db.doc('pub/logsummary').onSnapshot(d=>{ALSUM=d.exists?d.data():null;alRender()},()=>{});
+ db.doc('restricted/staff').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&Array.isArray(v.list)){AL=v.list.filter(x=>x&&typeof x.n=='string'&&typeof x.id=='string'&&/^[A-Za-z0-9_-]+$/.test(x.id)).map(x=>({n:x.n,sup:String(x.sup||''),pos:String(x.pos||''),bld:String(x.bld||''),fund:String(x.fund||''),note:String(x.note||''),id:x.id,mod:/^\d{4}-\d{2}-\d{2}$/.test(x.mod||'')?x.mod:'',odd:!!x.odd}));if(/^\d{4}-\d{2}-\d{2}$/.test(v.asOf||''))AL_ASOF=v.asOf;alCan=true}else{AL=[];alCan=false}alRender()},()=>{alCan=false;alRender()});
+ db.doc('restricted/staff').collection('follow').onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const v=d.data();if(v&&v.f===true)n[d.id]=true});const m={};AL.forEach(x=>{if(n[x.id.replace(/[^A-Za-z0-9_-]/g,'-')])m[x.id]=true});FU=m;alRender()},()=>{})}
+
+
+const SCH=[{"n": "Aberdeen Academy", "type": "SW", "lvl": "E", "folder": "17LGpaOFXkJ4yQpVqKlJ6jmvFJyz4Eibc"}, {"n": "Brookside Elementary", "type": "SW", "lvl": "E", "folder": "1VemAIgSmTkEEwou3smREhnBrHxv65psF"}, {"n": "Buchanan Elementary", "type": "SW", "lvl": "E", "folder": "1-FRBV9Jw-A7fnP-rk6EmPzIYJtDNSfWK"}, {"n": "Burton Elementary", "type": "SW", "lvl": "E", "folder": "1V7N1jvWZdH5-BOUKB5HXGejvZ7w1c_V5"}, {"n": "Burton Middle School", "type": "SW", "lvl": "M", "folder": "1F-yxItcpTqR4zOTGtu-1gxwaPHeLdXzK"}, {"n": "C.A. Frost Elementary", "type": "SW", "lvl": "E", "folder": "19qbZUlN3pMFwqH3hU6K-peFVn9C62sgl"}, {"n": "C.A. Frost Middle/High", "type": "SW", "lvl": "H", "folder": "1rmVJsQhmLNot7s15JNHdOUnWrmQ5M8bn"}, {"n": "Campus Elementary", "type": "SW", "lvl": "E", "folder": "1lRrmemsLILDw0JWQTG1N_ZqCXfvdT-Ix"}, {"n": "Cesar E. Chavez Elementary", "type": "SW", "lvl": "E", "folder": "1kGsswtgLFimfv3IxB6dkagkIAqlu7XBm"}, {"n": "Coit Creative Arts Academy", "type": "SW", "lvl": "E", "folder": "1KsY2R8rpdYX9-GwPqPLuGDhgjCFg11du"}, {"n": "Congress Elementary", "type": "SW", "lvl": "E", "folder": "1O4bdqFqU2HVxQyXnYnrBiqT2BLGmgCu0"}, {"n": "Dickinson Academy", "type": "SW", "lvl": "E", "folder": "1hrxTnU6MszzjuL26Hd7xVokjTRATBtJz"}, {"n": "Gerald R. Ford Academic Center", "type": "SW", "lvl": "E", "folder": "18GGdjS0SMzrxvDR-Z0WbGO2D1Jnkcyqv"}, {"n": "Grand Rapids Learning Center", "type": "SW", "lvl": "H", "folder": "12yo12rWUEKFD1d5Xglnqn0AEM46jqsWm"}, {"n": "GR Montessori Academy Elementary", "type": "SW", "lvl": "E", "folder": "1bYcyeEZmyNtrMYtcdvVQvKiqbZYPxuPM"}, {"n": "GR Montessori Academy Middle/High", "type": "SW", "lvl": "H", "folder": "15VvbmMKuEXmIxjt-a5mfIrEJF5kj1AqE"}, {"n": "GR University Prep Academy", "type": "SW", "lvl": "H", "folder": "1xu81fd86Qquw6bBkfNtL7lo5LPNyXRJo"}, {"n": "GR Museum Middle School", "type": "SW", "lvl": "M", "folder": "117Bx0cO7uvIpJc-e8pqCRMy_4mZk8Mej"}, {"n": "GR Museum High School", "type": "SW", "lvl": "H", "folder": "1Z0sC9avR-uUswy_M0e02Nd0_5Fc0g__c"}, {"n": "Harrison Park Academy", "type": "SW", "lvl": "E", "folder": "17dElLFwgpwoPs-iW6_D7H5wq0_MCeyII"}, {"n": "Innovation Central Middle", "type": "SW", "lvl": "M", "folder": "1utc8kR60pR90gQ9838raRfjG3RIWc-z1"}, {"n": "Innovation Central High", "type": "SW", "lvl": "H", "folder": "1kOeIepiKyAtFknRjZF4plwDatOk06KbY"}, {"n": "Kent Hills Elementary", "type": "SW", "lvl": "E", "folder": "1BSKS0ox43TUxf5qxvfTrnxpKxLeIaCIT"}, {"n": "MLK Jr. Leadership Academy", "type": "SW", "lvl": "E", "folder": "1pfAGVVlzg2_4U34YzCUsRmapO1Ks60Y0"}, {"n": "Mulick Park Elementary", "type": "SW", "lvl": "E", "folder": "1hG-qn21bCPLFXFEcms8x-7ydKT-i9nCC"}, {"n": "Newcomers Community Schools", "type": "SW", "lvl": "E", "folder": ""}, {"n": "North Park Montessori", "type": "SW", "lvl": "E", "folder": "1ZY34ANFNRctyQZG2YkKPyu1pf9fis3QE"}, {"n": "Ottawa Hills Middle School", "type": "SW", "lvl": "M", "folder": "1bxtBZHaIt70gIHroGaGOHYGcoEOzNphB"}, {"n": "Ottawa Hills High School", "type": "SW", "lvl": "H", "folder": "1D7Ws2NP9LAJrTCFp4q4mg6v9k1t5pOzx"}, {"n": "Palmer Elementary", "type": "SW", "lvl": "E", "folder": "1Ob6AjFX3db56cXa7o_f60k4ygRO_9gZS"}, {"n": "Ridgemoor Park Montessori", "type": "SW", "lvl": "E", "folder": "1iLV2Le73As93jIZ55EvRU32wmp7G8TV7"}, {"n": "Shawmut Hills Elementary", "type": "SW", "lvl": "E", "folder": "1ikfvL-cyF5fU3kCb2cIUHTbFqIeRB6o9"}, {"n": "Sherwood Park Global Studies", "type": "SW", "lvl": "E", "folder": "19RGg51R5O5OTBiUoj3CxNPspKsgddyeC"}, {"n": "Sibley Elementary", "type": "SW", "lvl": "E", "folder": "1cpSO-fRcZ8BuA6LBmayM5RZMCCwGeyfV"}, {"n": "Southeast Career Pathways", "type": "SW", "lvl": "H", "folder": "1fG0pmPISKRmRhNapvmysxRp_MfNixllr"}, {"n": "Southwest Elementary – Academia Bilingüe", "type": "SW", "lvl": "E", "folder": "12nnRiR3xvXN7RQrZ7bc74_l-EEJHBbXN"}, {"n": "Southwest Middle/High – Academia Bilingüe", "type": "SW", "lvl": "H", "folder": "1cNwAYAmwzAgzelhQN9pDpOxdRMQ5xFMt"}, {"n": "Union High School", "type": "SW", "lvl": "H", "folder": "1fynSuNsshcIw3JBImwdpAeMU42bE5jxG"}, {"n": "Westwood Middle", "type": "SW", "lvl": "M", "folder": "1bPpElX3_3nYJEeeC6OuKjWs32AGdWVrZ"}, {"n": "Center for Economicology", "type": "TA", "lvl": "H", "folder": "1aKCsn7sMvQHXEtNYaaGdrQ79YhOQan3u"}, {"n": "City Middle/High School", "type": "TA", "lvl": "H", "folder": "1F-7yIywlbQLGt-CrKFNX3BYw4kQ9Y3u0"}, {"n": "Zoo School", "type": "TA", "lvl": "M", "folder": "1OWNdWzaPpiXRZi0jInxXwYw0eqPT0oj6"}];
+const SRK=[['cna','CNA'],['plan','Title I plan'],['pfe','Family engagement plan'],['compact','Compact'],['pl','PL plan']];
+let srF='all',srT='all',srQv='',SRM={};
+const srSlug=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+function srStat(s){const core=['cna','plan','pfe','compact'];if(core.some(k=>!s[k]))return 'miss';if(core.some(k=>s[k].f))return 'check';return 'ready'}
+function srRender(){
+ const c={ready:0,check:0,miss:0};SCH.forEach(s=>c[srStat(s)]++);const mt=SCH.filter(s=>SRM[srSlug(s.n)]).length;
+ $('#srSum').innerHTML=`<div><b>${SCH.length}</b><span>Title I schools</span></div><div class="g"><b>${c.ready}</b><span>ready: all four core documents</span></div><div class="y"><b>${c.check}</b><span>have them all, one needs a check</span></div><div class="r"><b>${c.miss}</b><span>missing a core document · ${mt} annual meetings marked</span></div>`;
+ $('#srF').innerHTML=[['all','All'],['miss','Missing'],['check','Needs a check'],['ready','Ready'],['nomtg','No meeting mark']].map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${srF==f[0]}">${f[1]}</button>`).join('');
+ $('#srT').innerHTML=[['all','All programs'],['SW','Schoolwide'],['TA','Targeted']].map(f=>`<button type="button" data-t="${f[0]}" aria-pressed="${srT==f[0]}">${f[1]}</button>`).join('');
+ const q=srQv.toLowerCase(),ord={miss:0,check:1,ready:2};
+ const L=SCH.filter(s=>(srF=='all'||(srF=='nomtg'?!SRM[srSlug(s.n)]:srStat(s)==srF))&&(srT=='all'||s.type==srT)&&(!q||s.n.toLowerCase().includes(q))).sort((a,b)=>ord[srStat(a)]-ord[srStat(b)]||a.n.localeCompare(b.n));
+ $('#srBody').innerHTML=L.map(s=>{const notes=SRK.filter(k=>s[k[0]]&&s[k[0]].f).map(k=>`${k[1]}: ${s[k[0]].f}`);const miss=SRK.slice(0,4).filter(k=>!s[k[0]]).map(k=>k[1]);
+  const cells=SRK.map(k=>{const x=s[k[0]];if(!x)return `<td><span class="srd n" role="img" aria-label="${k[1]} not found"></span></td>`;const u=x.g?`https://docs.google.com/spreadsheets/d/${x.id}/edit`:`https://drive.google.com/file/d/${x.id}/view`;return `<td><a class="srd ${x.f?'p':'y'}" href="${u}" title="${esc(x.t)}${x.f?' · '+esc(x.f):''}" aria-label="${k[1]}: ${esc(x.t)}${x.f?'. '+esc(x.f):''}"></a></td>`}).join('');
+  const m=!!SRM[srSlug(s.n)];
+  return `<tr><td><b><a href="#school/${srSlug(s.n)}">${esc(s.n)}</a><span class="tp">${s.type=='TA'?'Targeted':''}</span></b>${miss.length?`<span class="nt" style="color:var(--red)">Missing: ${miss.join(', ')}</span>`:''}${notes.map(n=>`<span class="nt">${esc(n)}</span>`).join('')}${s.folder?`<a href="https://drive.google.com/drive/folders/${s.folder}" style="font-size:13px">Final folder ↗</a>`:'<span class="nt" style="color:var(--red)">No 2026–27 Final folder</span>'}</td>${cells}<td><button type="button" class="srd ${m?'y':'n'}" data-m="${srSlug(s.n)}" aria-pressed="${m}" aria-label="Annual meeting for ${esc(s.n)}: ${m?'marked held':'not marked'}" ${canW?'':'disabled'}></button></td></tr>`}).join('');
+ $('#srNone').style.display=L.length?'none':'block'}
+$('#srF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){srF=b.dataset.f;srRender()}});
+$('#srT').addEventListener('click',e=>{const b=e.target.closest('button');if(b){srT=b.dataset.t;srRender()}});
+$('#srQ').addEventListener('input',e=>{srQv=e.target.value.trim();srRender()});
+$('#srBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-m]');if(!b||!canW)return;const k=b.dataset.m,v=!SRM[k];SRM[k]=v;srRender();
+ if(db){try{await db.collection('schoolMtg').doc(k).set({held:v,at:new Date().toISOString()})}catch(_){}}else{try{localStorage.setItem('grps-srm',JSON.stringify(SRM))}catch(_){}}});
+function srInit(){try{SRM=JSON.parse(localStorage.getItem('grps-srm')||'{}')}catch(_){}srRender()}
+function srSub(){SRM={};srRender();db.collection('schoolMtg').onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const v=d.data();if(v&&v.held===true)n[d.id]=true});SRM=n;srRender();if(schCur&&$('#v-school').classList.contains('on'))schShow(schCur)},()=>{})}
+
+
+/*REV*/const REV={};/*ENDREV*/
+
+function revHTML(s,r){const tr=k=>({y:'y',p:'p',n:'n'})[k]||'n';
+ const lv={full:['g','Complete'],partial:['y','Partly complete'],sparse:['r','Mostly blank'],none:['r','Missing']}[r.cnaLvl]||['y',''];
+ return `<div class="big3">${r.stats.map(x=>`<div><b class="${x[2]}">${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}<div><b class="${r.needs.filter(n=>n[6]=='y').length<r.needs.length/2?'warn':''}">${r.needs.filter(n=>n[6]!='n').length} of ${r.needs.length}</b><span>needs with Title I funding named</span></div></div>
+ <h2>Does the money follow the need?</h2><p class="lead" style="margin-bottom:18px">Each need from ${esc(s.n)}'s needs assessment, traced to the plan, the Title I dollars and the evidence. Tap a need for the details.</p>
+ <div class="flowhead"><span>Need from the CNA</span><span class="st"><span>In the plan</span><span>Title I dollars</span><span>Evidence named</span></span></div>
+ <div class="gneeds">${r.needs.map((n,i)=>`<div class="need"><button type="button" aria-expanded="false"><span class="nm">${esc(n[0])}<small>${esc(n[1])}</small></span><span class="track" aria-label="In plan: ${n[5]}, Title I dollars: ${n[6]}, evidence: ${n[7]}"><i class="${tr(n[5])}"></i><i class="${tr(n[6])}"></i><i class="${tr(n[7])}"></i></span></button><div class="det"><div><b>Strategy in the plan</b>${esc(n[2])}</div><div><b>Title I dollars</b>${esc(n[3])}</div><div><b>Evidence to keep</b>${esc(n[4])}</div></div></div>`).join('')}</div>
+ <div class="legend" style="margin-top:12px"><span><i class="dot d-or"></i>In place</span><span><i class="dot" style="background:linear-gradient(90deg,var(--orange) 50%,#ccd 50%)"></i>Partly</span><span><i class="dot" style="border:2px dashed var(--red);width:12px;height:12px;background:none"></i>Gap</span></div>
+ <h2>What Title I pays for, per the plan</h2><ul class="t1l">${r.t1.length?r.t1.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>The plan doesn\'t name anything paid with Title I</li>'}</ul>
+ <h2>What to fix</h2><p class="lead">Needs assessment: <b class="cnal ${lv[0]}">${lv[1]}</b>. ${esc(r.cna)}</p><ol class="fixl">${r.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="src">${esc(r.rev||'')} · Reviewed December 2026 from the school's CNA workbook and Title I plan.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.gneeds .need>button');if(!b)return;const d=b.parentElement;d.classList.toggle('open');b.setAttribute('aria-expanded',d.classList.contains('open'))});
+const SDOC=[['cna','Needs assessment (CNA)','The district CNA workbook, filled in for 2026–27'],['plan','Title I plan','Schoolwide or targeted plan covering the required components'],['pfe','Family engagement plan','School parent and family engagement plan, updated for 2026–27'],['compact','School-parent compact','Written with families; reviewed at fall conferences'],['pl','Professional learning plan','Not required as a separate file, but reviewers often ask']];
+let schCur=null;
+function schFind(slug){return SCH.find(x=>srSlug(x.n)==slug)}
+function schFill(){const g={E:'Elementary',M:'Middle',H:'High and 6–12'};const p=$('#schPick');if(p.options.length)return;
+ p.innerHTML=['E','M','H'].map(l=>`<optgroup label="${g[l]}">${SCH.filter(x=>x.lvl==l).map(x=>`<option value="${srSlug(x.n)}">${esc(x.n)}</option>`).join('')}</optgroup>`).join('')+'<optgroup label="Title I, Part D"><option value="bethany">Bethany Christian (Part D site)</option></optgroup>'}
+function schShow(slug){schFill();if(!slug){try{slug=localStorage.getItem('grps-sch')}catch(_){}}
+ if(slug!='bethany'&&!schFind(slug))slug=srSlug(SCH[0].n);schCur=slug;try{localStorage.setItem('grps-sch',slug)}catch(_){}
+ $('#schPick').value=slug;$('#khDeep').hidden=true;
+ if(slug=='bethany'){$('#h-school').textContent='Bethany Christian';$('#schSub').textContent='Title I, Part D, Subpart 2 site (neglected and delinquent) · 2026–27';
+  $('#schGen').innerHTML=`<div class="snext"><h3>Bethany is served through Title I, Part D</h3><p>GRPS serves scholars at Bethany Christian with Title I, Part D funds. The district keeps a needs assessment, plans the budget with the facility, keeps a signed formal agreement, reviews the program each year and helps scholars with transitions on entry and exit.</p></div>`;return}
+ const s=schFind(slug);$('#h-school').textContent=s.n;const ta=s.type=='TA';
+ $('#schSub').textContent=(ta?'Targeted assistance program':'Schoolwide program')+' · 2026–27';
+ const rows=SDOC.map(d=>`<div class="sdoc"><b><i class="dot" style="background:var(--blue)"></i>${d[1]}</b><span>${d[2]}</span><span></span></div>`).join('');
+ $('#schGen').innerHTML=`<div class="schT"><div><b>${ta?'Targeted':'Schoolwide'}</b><span>${ta?'serves identified scholars only':'Title I upgrades the whole school'}</span></div><div><b>${{E:'Elementary',M:'Middle',H:'High'}[s.lvl]||''}</b><span>school level</span></div></div>
+ <div class="snext"><h3>${ta?'How a targeted assistance school works':'How a schoolwide school works'}</h3><p>${ta?'Title I pays only for extra help for scholars the school identifies as most at risk, using written entrance and exit criteria.':'Title I can upgrade the whole school program, so every scholar may benefit, as long as each cost is in the Title I plan and tied to a need in the needs assessment.'} <a href="#scholars">How scholars are chosen</a> · <a href="#pay">What Title I can pay for</a></p></div>
+ <h2>Documents every Title I school keeps</h2><p class="lead">Save each one in the school's Title I folder.${s.folder?` <a href="https://drive.google.com/drive/folders/${s.folder}">Open the school's folder ↗</a> (GRPS sign-in required)`:''}</p><div style="margin-top:10px">${rows}</div>`}
+$('#schPick').addEventListener('change',e=>{location.hash='school/'+e.target.value});
+$('#schGen').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const r=document.getElementById('sdoc-'+b.dataset.go);if(!r)return;r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash');const a=r.querySelector('a');if(a)setTimeout(()=>a.focus({preventScroll:true}),500)});
+const views=['pay','about','home','school','calendar','forms','guides','spend','scholars','families','staff','changes','processes'];
+const navOf={district:'review',schools:'review',logs:'review',study:'review',pay:'guides',about:'guides',spend:'guides',scholars:'guides',families:'guides',staff:'guides',changes:'guides',processes:'guides'};
+function route(){let h=location.hash.slice(1);let sub='';if(h.startsWith('school/')){sub=h.slice(7);h='school'}const v=views.includes(h)?h:'home';if(v=='school')schShow(sub);if(v=='district')dvRender();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));
+ const n=navOf[v]||v;document.querySelectorAll('.nav a:not(.preauth)').forEach(a=>{if(a.getAttribute('href')=='#'+n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});hits.style.display='none';if(h)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#teams"]');if(a){e.preventDefault();const t=document.getElementById('teams');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+cal();seg();stepper();ptype();pay();kit();osrInit();teamInit();sgInit();alInit();srInit();route();
+}
+</script>
+</body>
+</html>
