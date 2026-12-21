@@ -20,6 +20,9 @@ jobs:
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
       - name: Serve the site
-        run: python3 -m http.server 8000 >/dev/null 2>&1 &
+        run: |
+          mkdir -p /tmp/grps-site-check
+          ln -s "$GITHUB_WORKSPACE" /tmp/grps-site-check/grps-title-i-handbook
+          python3 -m http.server 8000 --directory /tmp/grps-site-check >/dev/null 2>&1 &
       - name: Check pages at 1366px and 390px
         run: node .github/site-check.mjs
