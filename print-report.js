@@ -41,7 +41,7 @@
     const old=document.getElementById('grps-report');if(old)old.remove();
     const active=document.activeElement;
     const view=document.createElement('section');view.id='grps-report';view.setAttribute('role','dialog');view.setAttribute('aria-modal','true');view.setAttribute('aria-label',title);
-    view.innerHTML='<div class="report-bar"><button type="button" data-close>Back to dashboard</button><a class="report-primary" data-pdf>Open PDF</a><button type="button" data-copy>Copy PDF link</button><button type="button" data-native>Print current view</button></div><p class="report-help" role="status">Open the actual PDF. On iPhone or iPad, use Safari’s Share menu to Print or Save to Files. If the in-app browser cannot open it, copy the PDF link and paste it into Safari.</p><div class="report-links" data-links></div><article class="report-paper"><h1></h1><p>Grand Rapids Public Schools · State &amp; Federal Programs</p><div class="gx" data-report-content></div></article>';
+    view.innerHTML='<div class="report-bar"><button type="button" data-close>Back to dashboard</button><a class="report-primary" data-native target="_blank" rel="noopener">Print report</a><a data-pdf target="_blank" rel="noopener">Open PDF</a><button type="button" data-copy>Copy print link</button></div><p class="report-help" role="status">Print report opens a separate, print-ready webpage. Print or save it as PDF in Safari or Chrome. If ChatGPT’s preview blocks printing, copy the print link and open it directly in your regular browser.</p><div class="report-links" data-links></div><article class="report-paper"><h1></h1><p>Grand Rapids Public Schools · State &amp; Federal Programs</p><div class="gx" data-report-content></div></article>';
     const paper=view.querySelector('.report-paper'),body=view.querySelector('[data-report-content]');paper.querySelector('h1').textContent=title;body.innerHTML=html;
     body.querySelectorAll('.gx-controls,.gx-pagination,.gx-topnav,.gx-back,.gx-noprint,.gx-selectline,.gx-comparison,.gx-pair').forEach(n=>n.remove());
     body.querySelectorAll('button').forEach(n=>{const span=document.createElement('span');span.className=n.className;span.textContent=n.textContent.replace(/[↑↓]/g,'').trim();n.replaceWith(span)});
@@ -54,11 +54,11 @@
     pdf.href=href(hosted||'district.pdf');pdf.textContent=hostedLabel||'Open PDF';
     if(notice)help.append(' '+notice);
     for(const item of secondary){const a=document.createElement('a');a.href=href(item.file);a.textContent=item.label;links.append(a);}
+    const native=view.querySelector('[data-native]');const printUrl=new URL('reports/print.html',document.baseURI);printUrl.searchParams.set('report',hosted||'district.pdf');native.href=printUrl.href;
     const copy=view.querySelector('[data-copy]');
-    copy.onclick=async()=>{let field=links.querySelector('input');if(!field){field=document.createElement('input');field.readOnly=true;field.setAttribute('aria-label','Direct PDF link');links.prepend(field);}field.value=pdf.href;field.focus();field.select();field.setSelectionRange(0,field.value.length);try{await navigator.clipboard.writeText(field.value);copy.textContent='Link copied';}catch{copy.textContent='Select and copy link';}};
-    const native=view.querySelector('[data-native]');native.hidden=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    copy.onclick=async()=>{let field=links.querySelector('input');if(!field){field=document.createElement('input');field.readOnly=true;field.setAttribute('aria-label','Direct print report link');links.prepend(field);}field.value=printUrl.href;field.focus();field.select();field.setSelectionRange(0,field.value.length);try{await navigator.clipboard.writeText(field.value);copy.textContent='Link copied';}catch{copy.textContent='Select and copy link';}};
     const close=()=>{view.remove();document.body.classList.remove('grps-printing');document.body.style.overflow=lastOverflow;active?.focus();};
-    view.querySelector('[data-close]').onclick=close;native.onclick=()=>window.print();
+    view.querySelector('[data-close]').onclick=close;
     view.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const stops=Array.from(view.querySelectorAll('button:not([hidden]),a[href],input,summary')).filter(n=>n.getClientRects().length);if(e.shiftKey&&document.activeElement===stops[0]){e.preventDefault();stops.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===stops.at(-1)){e.preventDefault();stops[0]?.focus();}}});
     view.querySelector('[data-close]').focus();
   };
