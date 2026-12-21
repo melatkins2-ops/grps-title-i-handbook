@@ -40,7 +40,13 @@ for (const width of [1366, 390]) {
         const pdf=await context.request.get(link);
         if(!pdf.ok()||!(await pdf.body()).subarray(0,5).equals(Buffer.from('%PDF-')))throw Error('PDF unavailable');
       }
-      if(path==='compact/')await page.getByRole('textbox',{name:'Parent or caregiver comments'}).waitFor({state:'visible'});
+      if(path==='compact/'){
+        if(width<=900) await page.getByRole('button',{name:'Readiness & documents'}).click();
+        const comments=page.getByRole('textbox',{name:'Parent or caregiver comments'});
+        await comments.waitFor({state:'visible',timeout:10000});
+        await comments.fill('Mobile and desktop release check');
+        if(await comments.inputValue()!=='Mobile and desktop release check') throw Error('Parent comment field is not editable');
+      }
     }catch(e){errors.push(e.message.split('\n')[0]);}
     for (const e of new Set(errors))problems.push(path+' @ '+width+'px: '+e);
     console.log((errors.length?'FAIL':'PASS')+' '+(path||'home')+' @ '+width+'px');
