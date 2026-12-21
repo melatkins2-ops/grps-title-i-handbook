@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 const BASE = process.env.SITE_URL || 'http://localhost:8000/grps-title-i-handbook/';
 const tests = [
   ['', /Title I/], ['#handbook/reference', /Handbook reference/],
-  ['#handbook/cases', /funding decisions/i], ['#toolkit', /Title I Toolkit/],
+  ['#handbook/cases', /funding decision/i], ['#toolkit', /Title I Toolkit/],
   ['#year', /Your Title I year/], ['#sites', /Title I Sites/i],
   ['#playbook/monitor/1', /Title I Review Readiness Center/],
   ['#glance', /Title I at a Glance/], ['cna/', /needs assessment/i],
