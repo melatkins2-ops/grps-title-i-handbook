@@ -120,7 +120,7 @@ label.fl{display:block;font-weight:700;font-size:14.5px;margin:10px 0 4px}
 .case-note{font-size:15px;line-height:1.45;margin:13px 0 10px}.case-task{background:#fff6ec;border-left:4px solid #f57b20;border-radius:7px;padding:9px 12px;font-size:15px;line-height:1.42;color:#50351e}.case-source{display:inline-block;margin-top:9px;font-size:14px;font-weight:700}.case-inline{background:#f2f7fb;border:1px solid #d1e1ee;border-left:4px solid #005696;border-radius:8px;padding:10px 13px;margin:9px 0 13px;font-size:15px;line-height:1.44;color:#203d55}.case-inline b{color:#005696}.case-inline ul{margin:3px 0 0;padding-left:18px}.case-inline li+li{margin-top:4px}
 @media(max-width:600px){.case-brief{padding:13px}.case-head h3{font-size:21px}.case-stats{grid-template-columns:1fr;gap:6px}.case-stat{display:grid;grid-template-columns:minmax(92px,32%) 1fr;align-items:center;gap:10px;padding:9px 11px}.case-stat strong{font-size:23px}.case-stat span{font-size:14px}.case-inline{font-size:15px;padding:10px}}
 </style><style id="reset-response-style">
-.reset-home{display:flex;justify-content:flex-end;margin:10px 0 0}
+.reset-home{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:10px 0 0}.tag.reset-tag{background:#e8f3fa;color:#005696;white-space:normal;text-align:center}.tag.idle{background:#edf1f4;color:#5c6d7a}.reset-other{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.reset-other p{font-size:14px;margin:6px 0 12px}
 .reset-inline{display:flex;justify-content:flex-end;margin:-5px 0 0}
 .reset-text{font-size:14px;font-weight:700;color:#005696;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
 .reset-panel{max-width:680px;margin:14px auto 0;padding:24px}.reset-panel h1{font-size:clamp(27px,4vw,36px);color:#005696}.reset-panel p{margin:12px 0}.reset-keep{background:#eef6fb;border-left:4px solid #005696;padding:12px 14px;border-radius:6px}.reset-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.reset-notice{background:#eaf5fc;border:1px solid #c0dae9;border-left:5px solid #005696;border-radius:10px;padding:11px 15px;margin-bottom:14px;font-weight:700}.reset-panel #reset-error:empty{display:none}
@@ -182,22 +182,30 @@ function resetLink(m,mode){
  return '<div class="reset-inline noprint"><a class="reset-text" href="#/reset/'+m.id+'/'+mode+'">'+label+'</a></div>';
 }
 function resetView(id,scope){
- const m=id?M(id):null;
- if(id&&(!m||!['practice','quiz'].includes(scope)))return '<p>That reset option is unavailable. <a href="#/">Return to Academy home.</a></p>';
- const mode=m?scope:'all',destination=m?'#/m/'+m.id+'/'+(mode==='quiz'?6:4):'#/';
+ const globalRestart=id==='all'&&scope==='restart',m=id&&!globalRestart?M(id):null;
+ if(id&&!globalRestart&&(!m||!['practice','quiz','restart'].includes(scope)))return '<p>That reset option is unavailable. <a href="#/">Return to Academy home.</a></p>';
+ const mode=globalRestart?'restart':m?scope:'all',destination=mode==='restart'?(m?'#/m/'+m.id:'#/'):m?'#/m/'+m.id+'/'+(mode==='quiz'?6:4):'#/';
+ if(mode==='restart'){
+  const target=m?'this module':'all 12 modules';
+  return '<a class="btn ghost sm" href="'+destination+'">← Back</a><section class="card reset-panel"><h1>Start over'+(m?' · Module '+m.id:'')+'</h1><p class="lead">'+(m?esc(m.t)+' · ':'')+'Only on this browser and device.</p><p>Reset '+target+' to <b>Not started</b>, including lesson progress, practice and quiz answers, reflections, confidence ratings and any completed PD credit for '+(m?'this module':'these modules')+'.</p><div class="reset-keep"><b>What stays:</b> Your name, selected role and other toolkit data.</div><p class="note">This cannot be undone without a saved progress file. <a href="#/move">Export your progress first</a> if you need to keep it.</p><div class="reset-actions"><button class="btn or" type="button" data-reset-answers="'+(m?m.id:'all')+'|restart">Start over '+(m?'this module':'all modules')+'</button><a class="btn ghost" href="'+destination+'">Cancel</a></div><p id="reset-error" role="alert" class="note"></p></section>';
+ }
  const heading=m?(mode==='quiz'?'Reset quiz responses':'Reset practice responses'):'Reset all responses';
- const explanation=mode==='practice'?'This clears your choices, matching and ordering activities, written practice responses and practice feedback in this module.':mode==='quiz'?'This clears your current quiz selections and feedback in this module.':'This clears practice answers, activity feedback, written practice work and current quiz attempts across all 12 modules.';
- return '<a class="btn ghost sm" href="'+destination+'">← Back</a><section class="card reset-panel"><h1>'+heading+'</h1><p class="lead">'+(m?esc(m.t)+' · ':'')+'Only on this browser and device.</p><p>'+explanation+'</p><div class="reset-keep"><b>What stays:</b> Completed PD records, earned certificates, reflections, confidence ratings and your other toolkit data.'+(mode!=='quiz'?' Written practice work included in My action plan will be cleared; reflections stay.':'')+'</div><p class="note">This cannot be undone. If you want to save a copy first, <a href="#/move">export your progress</a>.</p><div class="reset-actions"><button class="btn or" type="button" data-reset-answers="'+(m?m.id:'all')+'|'+mode+'">Reset '+(m?(mode==='quiz'?'quiz':'practice'):'all')+' responses</button><a class="btn ghost" href="'+destination+'">Cancel</a></div><p id="reset-error" role="alert" class="note"></p></section>';
+ const explanation=mode==='practice'?'Clear your practice work and feedback in this module. The module card will show Practice reset.':mode==='quiz'?'Clear your quiz selections and feedback in this module. The module card will show Quiz reset.':'Clear practice and quiz answers across all 12 modules. Previously started modules will show Responses reset.';
+ return '<a class="btn ghost sm" href="'+destination+'">← Back</a><section class="card reset-panel"><h1>'+heading+'</h1><p class="lead">'+(m?esc(m.t)+' · ':'')+'Only on this browser and device.</p><p>'+explanation+'</p><div class="reset-keep"><b>What stays:</b> Lesson history, completed PD records, earned certificates, reflections, confidence ratings and other toolkit data.'+(mode!=='quiz'?' Written practice work included in My action plan will be cleared.':'')+'</div><p class="note">This cannot be undone without a saved progress file. <a href="#/move">Export your progress</a> to save a copy.</p><div class="reset-actions"><button class="btn or" type="button" data-reset-answers="'+(m?m.id:'all')+'|'+mode+'">Reset '+(m?(mode==='quiz'?'quiz':'practice'):'all')+' responses</button><a class="btn ghost" href="'+destination+'">Cancel</a></div><div class="reset-other"><b>Want a completely fresh start?</b><p>Clear module progress too and return '+(m?'this module':'all modules')+' to Not started.</p><a class="btn ghost sm" href="#/reset/'+(m?m.id:'all')+'/restart">Start over '+(m?'this module':'all modules')+' →</a></div><p id="reset-error" role="alert" class="note"></p></section>';
 }
+function hasStarted(s){return !!(s&&(s.started||s.done||(s.seen||[]).length||Object.keys(s.act||{}).length||Object.keys((s.quiz||{}).a||{}).length||(s.refl||{}).a||(s.refl||{}).b||s.doit||s.vid||(s.pre||[]).some(x=>x!=null)||(s.post||[]).some(x=>x!=null)));}
 function resetResponses(id,mode){
- if(!['all','practice','quiz'].includes(mode)||!(id==='all'||M(id)))return false;
+ if(!['all','practice','quiz','restart'].includes(mode)||!(id==='all'||M(id)))return false;
  const ids=id==='all'?MODS.map(m=>m.id):[+id];const next=JSON.parse(JSON.stringify(S));
  for(const k of ids){
   const st=next.m[k];if(!st)continue;
-  if(mode!=='quiz'){st.act={};delete st.practiceIndex;}
+  if(mode==='restart'){delete next.m[k];continue;}
+  const active=hasStarted(st)||st.resetQuiz||st.resetPractice;
+  if(mode!=='quiz'){st.act={};delete st.practiceIndex;if(active||id!=='all')st.resetPractice=true;}
   if(mode!=='practice'){
    const old=st.quiz||{};
-   st.quiz=st.done?{best:old.best||0,passed:old.passed||1}:{};
+   st.quiz=st.done?{best:old.best||0}:{};
+   if(active||id!=='all')st.resetQuiz=true;
   }
  }
  try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){return false}
@@ -205,6 +213,12 @@ function resetResponses(id,mode){
  if(mode!=='quiz')for(const k of Object.keys(SEL))if(ids.includes(+k.split('|')[0]))delete SEL[k];
  return true;
 }
+function moduleStatus(m){
+ const st=S.m[m.id]||{},done=!!st.done,reset=st.resetQuiz&&st.resetPractice?'Responses reset':st.resetQuiz?'Quiz reset':st.resetPractice?'Practice reset':'';
+ if(reset)return '<span class="tag reset-tag">'+(done?'Done · ':'')+reset+'</span>';
+ return done?'<span class="tag d">✓ Done</span>':hasStarted(st)?'<span class="tag p">In progress</span>':'<span class="tag idle">Not started</span>';
+}
+function resumePractice(id){delete ST(id).resetPractice;}
 /* ---------- completion ---------- */
 function actDone(m,i){const a=m.practice[i],v=ST(m.id).act[i];if(!v)return false;
  if(a.type==='scenario')return v.ok;if(a.type==='sort'||a.type==='order'||a.type==='lab'||a.type==='budget')return !!v.ok;
@@ -213,7 +227,7 @@ const practiceDone=m=>m.practice.every((a,i)=>actDone(m,i));
 const quizPassed=m=>!!ST(m.id).quiz.passed;
 const reflDone=m=>!!(ST(m.id).refl.a||'').trim();
 function partDone(m,p){const s=ST(m.id);if(p===4)return practiceDone(m);if(p===6)return quizPassed(m);if(p===7)return reflDone(m);if(p===5)return !!s.doit;return (s.seen||[]).includes(p)}
-const modDone=m=>!!ST(m.id).done;const started=m=>!!S.m[m.id]&&(S.m[m.id].seen||[]).length>0;
+const modDone=m=>!!ST(m.id).done;const started=m=>hasStarted(S.m[m.id]);
 function checkDone(m){const s=ST(m.id);if(!s.done&&practiceDone(m)&&quizPassed(m)&&reflDone(m)){s.done=today();s.doneTs=Date.now();save();return true}return false}
 /* ---------- routing ---------- */
 function go(h){if(location.hash===h)render();else location.hash=h}
@@ -226,7 +240,7 @@ function render(){stopVid();const h=location.hash.replace(/^#\/?/,'').split('/')
  app.innerHTML=(resetNotice?'<div class="reset-notice" role="status">'+esc(resetNotice)+'</div>':'')+html;resetNotice='';wire(app);const t=app.querySelector('h1,h2');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
  document.title=(app.querySelector('h1')?.innerText.replace(/\s+/g,' ').trim()||'Title I Academy')+' · Professional Learning Title I Academy'}
 /* ---------- home ---------- */
-function mcard(m){const s=SC(m.s);const st=modDone(m)?'<span class="tag d">✓ Done</span>':started(m)?'<span class="tag p">In progress</span>':'';
+function mcard(m){const s=SC(m.s);const st=moduleStatus(m);
  return `<a class="mc" href="#/m/${m.id}" style="border-left-color:${s.c}"><span class="row"><span class="k">Module ${m.id} · ${m.mins} min</span>${st}</span><b>${esc(m.t)}</b><small>${esc(m.sub)}</small></a>`}
 function pathBar(p){return `<div class="bar">${PATHS[p].mods.map(id=>`<span class="${modDone(M(id))?'d':started(M(id))?'p':''}"></span>`).join('')}</div>`}
 function nextIn(ids){return ids.map(M).find(m=>!modDone(m))}
@@ -236,7 +250,7 @@ function homeView(){const done=MODS.filter(modDone).length;const hrs=MODS.filter
  return `<section class="hero"><div><h1><span class="pre">Professional Learning</span>Title I Academy</h1><p>Twelve modules that go past “read and click.” Real GRPS situations, practice with feedback, data from a practice school, and work you finish in the toolkit. Built for principals, support staff, teachers and office staff.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap">${role?`<a class="btn or" href="#/path/${role}">Continue the ${esc(PATHS[role].n)} path →</a>`:`<a class="btn or" href="#paths">Choose your path</a>`}<a class="btn ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.45)" href="#all">See all 12 modules</a></div></div>
  <div class="stats"><div class="stat"><b>${done}<span style="font-size:18px"> / 12</span></b><span>modules done</span></div><div class="stat"><b>${(hrs/60).toFixed(1)}</b><span>PD hours earned</span></div><div class="stat" style="grid-column:1/-1"><span>Every module, 8 parts</span><div class="parts8">${PARTS.map(p=>`<span>${p}</span>`).join('')}</div></div></div></section>
- <div class="reset-home noprint"><a class="btn ghost sm" href="#/reset">Reset responses</a></div>
+ <div class="reset-home noprint"><a class="btn ghost sm" href="#/reset">Reset responses</a><a class="btn ghost sm" href="#/reset/all/restart">Start over</a></div>
  ${last?`<div class="resume"><div><div class="k">Pick up where you left off</div><b style="font-size:18px">Module ${last.id}: ${esc(last.t)}</b> <span class="note">· ${PARTS[ST(last.id).part||0]}</span></div><a class="btn" href="#/m/${last.id}">Continue →</a></div>`:''}
  <section class="sec" id="paths"><div class="k">Start here</div><h2>Choose your role path</h2><p class="lead">Each path picks the modules your role needs. Finish them all for a certificate and PD record.</p>
  <div class="roles">${Object.entries(PATHS).map(([k,p])=>{const n=p.mods.filter(id=>modDone(M(id))).length;const mins=p.mods.reduce((a,id)=>a+M(id).mins,0);return `<a class="rc" href="#/path/${k}" style="border-top-color:${p.c}"><span class="em" aria-hidden="true">${p.e}</span><b>${esc(p.n)}</b><p>${esc(p.d)}</p><span class="meta">${p.mods.length} modules · about ${(mins/60).toFixed(1)} hours${n?` · ${n} done`:''}</span>${pathBar(k)}</a>`}).join('')}</div></section>
@@ -250,7 +264,7 @@ function pathView(k){const p=PATHS[k];S.role=k;save();const ms=p.mods.map(M);con
  return `<a class="btn ghost sm noprint" href="#/">← Academy home</a>
  <div class="card" style="margin-top:14px;border-top:6px solid ${p.c}"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end"><div><div class="k">Role path</div><h1 style="font-size:clamp(28px,3.6vw,38px);margin-top:4px">${p.e} ${esc(p.n)}</h1><p class="lead">${esc(p.d)}</p></div>
  <div style="min-width:240px"><div class="k" style="text-align:right">${n} of ${ms.length} modules · about ${(mins/60).toFixed(1)} hours</div>${pathBar(k)}<div style="text-align:right;margin-top:12px">${n===ms.length?`<a class="btn or" href="#/cert/${k}">Get your certificate →</a>`:nx?`<a class="btn" href="#/m/${nx.id}">${started(nx)?'Continue':'Start'} module ${nx.id} →</a>`:''}</div></div></div></div>
- <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">${ms.map((m,i)=>{const s=SC(m.s);const d=modDone(m);return `<a class="mc" href="#/m/${m.id}" style="border-left-color:${s.c};flex-direction:row;align-items:center;gap:14px"><span class="badge" style="width:44px;height:44px;font-size:17px;border-width:3px;background:${d?'var(--good)':s.c};color:${d?'var(--good)':s.c}"><span style="color:#fff">${d?'✓':i+1}</span></span><span style="flex:1"><span class="k" style="color:${s.c}">${esc(s.n)} · Module ${m.id} · ${m.mins} min</span><br><b>${esc(m.t)}</b><br><small>${esc(m.goal)}</small></span>${d?'<span class="tag d">✓ Done</span>':started(m)?'<span class="tag p">In progress</span>':''}</a>`}).join('')}</div>`}
+ <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">${ms.map((m,i)=>{const s=SC(m.s);const d=modDone(m);return `<a class="mc" href="#/m/${m.id}" style="border-left-color:${s.c};flex-direction:row;align-items:center;gap:14px"><span class="badge" style="width:44px;height:44px;font-size:17px;border-width:3px;background:${d?'var(--good)':s.c};color:${d?'var(--good)':s.c}"><span style="color:#fff">${d?'✓':i+1}</span></span><span style="flex:1"><span class="k" style="color:${s.c}">${esc(s.n)} · Module ${m.id} · ${m.mins} min</span><br><b>${esc(m.t)}</b><br><small>${esc(m.goal)}</small></span>${moduleStatus(m)}</a>`}).join('')}</div>`}
 /* ---------- module ---------- */
 function modView(m,p){const s=ST(m.id);const sc=SC(m.s);s.ts=Date.now();
  if(p==='done'){return doneView(m)}
@@ -457,8 +471,8 @@ function wire(app){
  app.querySelectorAll('[data-reset-answers]').forEach(b=>b.onclick=()=>{
   const [id,mode]=b.dataset.resetAnswers.split('|');
   if(!resetResponses(id,mode)){document.getElementById('reset-error').textContent='Responses were not reset. Your browser could not save the change.';return}
-  resetNotice=id==='all'?'All practice and quiz responses were reset. Your completed PD records are unchanged.':mode==='quiz'?'Quiz responses reset. You can try again.':'Practice responses reset. You can try the activities again.';
-  go(id==='all'?'#/':'#/m/'+id+'/'+(mode==='quiz'?6:4));
+  resetNotice=mode==='restart'?(id==='all'?'All modules reset to Not started.':'Module reset to Not started.'):id==='all'?'All responses reset. Your module cards show the new status; completed PD records are unchanged.':mode==='quiz'?'Quiz reset. Your module card now shows Quiz reset.':'Practice reset. Your module card now shows Practice reset.';
+  go(id==='all'?'#/':mode==='restart'?'#/m/'+id:'#/m/'+id+'/'+(mode==='quiz'?6:4));
  });
  app.querySelectorAll('[data-pnav]').forEach(b=>b.onclick=()=>{const m=M(+location.hash.split('/')[2]);if(!m)return;ST(m.id).practiceIndex=focusIndex(+b.dataset.pnav,m.practice.length);save();render();focusJump('practice-nav','[aria-current="step"]')});
  app.querySelectorAll('[data-qnav]').forEach(b=>b.onclick=()=>{const m=M(+location.hash.split('/')[2]);if(!m)return;ST(m.id).quiz.index=focusIndex(+b.dataset.qnav,m.quiz.length);save();render();focusJump('quiz-nav','[aria-current="step"]')});
@@ -468,8 +482,8 @@ function wire(app){
  app.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>window.print());
  const mid=()=>+location.hash.split('/')[2];
  app.querySelectorAll('[data-conf]').forEach(b=>b.onclick=()=>{const [w,i,j]=b.dataset.conf.split('|');ST(mid())[w][+i]=+j;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.sc.split('|').map(Number);const m=M(mid());const o=m.practice[i].opts[j];const v=ST(m.id).act[i]||{};v.c=j;if(o[1])v.ok=1;ST(m.id).act[i]=v;save();rerenderAct(m,i);live(o[1]?'Correct':'Not the best choice')});
- const placeCard=(i,j,k)=>{const m=M(mid());const v=ST(m.id).act[i]||{};v.p=v.p||{};if(k<0)delete v.p[j];else v.p[j]=k;ST(m.id).act[i]=v;delete SEL[m.id+'|'+i];save();rerenderAct(m,i,`[data-cd="${i}|${j}"]`)};
+ app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.sc.split('|').map(Number);const m=M(mid());const o=m.practice[i].opts[j];resumePractice(m.id);const v=ST(m.id).act[i]||{};v.c=j;if(o[1])v.ok=1;ST(m.id).act[i]=v;save();rerenderAct(m,i);live(o[1]?'Correct':'Not the best choice')});
+ const placeCard=(i,j,k)=>{const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.p=v.p||{};if(k<0)delete v.p[j];else v.p[j]=k;ST(m.id).act[i]=v;delete SEL[m.id+'|'+i];save();rerenderAct(m,i,`[data-cd="${i}|${j}"]`)};
  app.querySelectorAll('[data-cd]').forEach(c=>{const [i,j]=c.dataset.cd.split('|').map(Number);
   c.onclick=()=>{if(c.dataset.dragged)return;const key=mid()+'|'+i;SEL[key]=SEL[key]===j?undefined:j;if(SEL[key]===undefined)delete SEL[key];rerenderAct(M(mid()),i,`[data-cd="${i}|${j}"]`);live(SEL[key]!=null?'Card selected. Choose a box.':'Card unselected')};
   let hot=null;dragify(c,{move:(x,y)=>{const t=document.elementFromPoint(x,y)?.closest('[data-bin]');if(hot&&hot!==t)hot.classList.remove('hot');if(t&&t.dataset.bin.startsWith(i+'|')){t.classList.add('hot');hot=t}else hot=null},
@@ -477,24 +491,24 @@ function wire(app){
  app.querySelectorAll('[data-place]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [i,k]=b.dataset.place.split('|').map(Number);const j=SEL[mid()+'|'+i];if(j!=null)placeCard(i,j,k)});
  app.querySelectorAll('[data-ordrow]').forEach(row=>{const [i,pos]=row.dataset.ordrow.split('|').map(Number);let over=null;
   dragify(row,{start:()=>row.classList.add('drag'),move:(x,y)=>{const t=document.elementFromPoint(x,y)?.closest('[data-ordrow]');if(over&&over!==t)over.classList.remove('over');if(t&&t!==row&&t.dataset.ordrow.startsWith(i+'|')){t.classList.add('over');over=t}else over=null},
-   drop:(x,y)=>{row.classList.remove('drag');if(over)over.classList.remove('over');const t=document.elementFromPoint(x,y)?.closest('[data-ordrow]');if(!t||t===row||!t.dataset.ordrow.startsWith(i+'|'))return;const to=+t.dataset.ordrow.split('|')[1];const m=M(mid());const v=ST(m.id).act[i];const o=v.o;const [it]=o.splice(pos,1);o.splice(to,0,it);v.chk=0;save();rerenderAct(m,i);live('Moved to position '+(to+1))}})});
- app.querySelectorAll('[data-rs]').forEach(t=>t.oninput=()=>{const i=+t.dataset.rs;const m=M(mid());const v=ST(m.id).act[i]||{};v.t=t.value;ST(m.id).act[i]=v;save();const b=document.querySelector(`[data-rsshow="${i}"]`);if(b)b.disabled=t.value.trim().length<20;const el=document.getElementById('act'+i);const ok=actDone(m,i);el.classList.toggle('ok',ok);refreshPracticeNav(m)});
- app.querySelectorAll('[data-rsshow]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rsshow;const m=M(mid());const v=ST(m.id).act[i]||{};v.shown=v.shown?0:1;ST(m.id).act[i]=v;save();rerenderAct(m,i,`[data-rsshow="${i}"]`)});
+   drop:(x,y)=>{row.classList.remove('drag');if(over)over.classList.remove('over');const t=document.elementFromPoint(x,y)?.closest('[data-ordrow]');if(!t||t===row||!t.dataset.ordrow.startsWith(i+'|'))return;const to=+t.dataset.ordrow.split('|')[1];const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i];const o=v.o;const [it]=o.splice(pos,1);o.splice(to,0,it);v.chk=0;save();rerenderAct(m,i);live('Moved to position '+(to+1))}})});
+ app.querySelectorAll('[data-rs]').forEach(t=>t.oninput=()=>{const i=+t.dataset.rs;const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.t=t.value;ST(m.id).act[i]=v;save();const b=document.querySelector(`[data-rsshow="${i}"]`);if(b)b.disabled=t.value.trim().length<20;const el=document.getElementById('act'+i);const ok=actDone(m,i);el.classList.toggle('ok',ok);refreshPracticeNav(m)});
+ app.querySelectorAll('[data-rsshow]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rsshow;const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.shown=v.shown?0:1;ST(m.id).act[i]=v;save();rerenderAct(m,i,`[data-rsshow="${i}"]`)});
  app.querySelectorAll('[data-rl]').forEach(c=>c.onchange=()=>{const [i,k]=c.dataset.rl.split('|').map(Number);const m=M(mid());const v=ST(m.id).act[i];v.l=v.l||[];v.l[k]=c.checked;save()});
  app.querySelectorAll('[data-vplay]').forEach(b=>b.onclick=()=>{const m=M(document.getElementById('vid').dataset.m);if(VID&&VID.playing){stopVid();b.textContent='▶ Play';return}const st=VID&&VID.m===m.id&&VID.i<m.video.length-1?VID.i:0;VID={m:m.id,i:st,playing:true};b.textContent='❚❚ Pause';showScene(st)});
  app.querySelectorAll('[data-vgo]').forEach(b=>b.onclick=()=>{const m=M(document.getElementById('vid').dataset.m);const was=VID&&VID.playing;stopVid();VID={m:m.id,i:+b.dataset.vgo,playing:was};showScene(+b.dataset.vgo)});
  app.querySelectorAll('[data-vnarr]').forEach(b=>b.onclick=()=>{S.narr=S.narr===false;save();b.setAttribute('aria-pressed',S.narr!==false);b.textContent=S.narr!==false?'🔊 Narration on':'🔇 Narration off';if(S.narr===false&&canSpeak)speechSynthesis.cancel()});
- app.querySelectorAll('[data-sochk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sochk;const m=M(mid());const v=ST(m.id).act[i];const a=m.practice[i];v.chk=1;const r=a.items.filter((x,j)=>v.p[j]===x[1]).length;v.ok=r===a.items.length?1:0;save();rerenderAct(m,i,'[data-sochk]');live(r+' of '+a.items.length+' right')});
- app.querySelectorAll('[data-om]').forEach(b=>b.onclick=()=>{const [i,pos,d]=b.dataset.om.split('|').map(Number);const m=M(mid());const v=ST(m.id).act[i];const o=v.o;[o[pos],o[pos+d]]=[o[pos+d],o[pos]];v.chk=0;save();rerenderAct(m,i,`[data-om="${i}|${pos+d}|${d}"]`)});
- app.querySelectorAll('[data-ochk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ochk;const m=M(mid());const v=ST(m.id).act[i];v.chk=1;const r=v.o.filter((j,p)=>j===p).length;v.ok=r===v.o.length?1:0;save();rerenderAct(m,i,'[data-ochk]');live(r+' of '+v.o.length+' in place')});
- app.querySelectorAll('[data-bf]').forEach(t=>t.oninput=()=>{const [i,j]=t.dataset.bf.split('|').map(Number);const m=M(mid());const v=ST(m.id).act[i]||{};v.f=v.f||[];v.f[j]=t.value;ST(m.id).act[i]=v;save();const el=document.getElementById('act'+i);const ok=actDone(m,i);el.classList.toggle('ok',ok);const tg=el.querySelector('.ah .tag');if(ok&&!tg)el.querySelector('.ah').insertAdjacentHTML('beforeend','<span class="tag d">✓ Complete</span>');if(!ok&&tg)tg.remove();refreshPracticeNav(m)});
- app.querySelectorAll('[data-br]').forEach(c=>c.onchange=()=>{const [i,j]=c.dataset.br.split('|').map(Number);const m=M(mid());const v=ST(m.id).act[i]||{};v.r=v.r||[];v.r[j]=c.checked;ST(m.id).act[i]=v;save()});
- app.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{const [i,q,j]=b.dataset.lab.split('|').map(Number);const m=M(mid());const v=ST(m.id).act[i]||{};v.a=v.a||{};v.a[q]=j;ST(m.id).act[i]=v;save();rerenderAct(m,i,`[data-lab="${i}|${q}|${j}"]`);
+ app.querySelectorAll('[data-sochk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sochk;const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i];const a=m.practice[i];v.chk=1;const r=a.items.filter((x,j)=>v.p[j]===x[1]).length;v.ok=r===a.items.length?1:0;save();rerenderAct(m,i,'[data-sochk]');live(r+' of '+a.items.length+' right')});
+ app.querySelectorAll('[data-om]').forEach(b=>b.onclick=()=>{const [i,pos,d]=b.dataset.om.split('|').map(Number);const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i];const o=v.o;[o[pos],o[pos+d]]=[o[pos+d],o[pos]];v.chk=0;save();rerenderAct(m,i,`[data-om="${i}|${pos+d}|${d}"]`)});
+ app.querySelectorAll('[data-ochk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ochk;const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i];v.chk=1;const r=v.o.filter((j,p)=>j===p).length;v.ok=r===v.o.length?1:0;save();rerenderAct(m,i,'[data-ochk]');live(r+' of '+v.o.length+' in place')});
+ app.querySelectorAll('[data-bf]').forEach(t=>t.oninput=()=>{const [i,j]=t.dataset.bf.split('|').map(Number);const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.f=v.f||[];v.f[j]=t.value;ST(m.id).act[i]=v;save();const el=document.getElementById('act'+i);const ok=actDone(m,i);el.classList.toggle('ok',ok);const tg=el.querySelector('.ah .tag');if(ok&&!tg)el.querySelector('.ah').insertAdjacentHTML('beforeend','<span class="tag d">✓ Complete</span>');if(!ok&&tg)tg.remove();refreshPracticeNav(m)});
+ app.querySelectorAll('[data-br]').forEach(c=>c.onchange=()=>{const [i,j]=c.dataset.br.split('|').map(Number);const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.r=v.r||[];v.r[j]=c.checked;ST(m.id).act[i]=v;save()});
+ app.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{const [i,q,j]=b.dataset.lab.split('|').map(Number);const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.a=v.a||{};v.a[q]=j;ST(m.id).act[i]=v;save();rerenderAct(m,i,`[data-lab="${i}|${q}|${j}"]`);
   const el=document.getElementById('act'+i);const okq=[...el.querySelectorAll('.fb.ok')].length;if(okq===LABN[m.practice[i].lab]){v.ok=1;save();rerenderAct(m,i,`[data-lab="${i}|${q}|${j}"]`)}});
- app.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{const [i,j,k]=b.dataset.bu.split('|').map(Number);const m=M(mid());const v=ST(m.id).act[i]||{};v.p=v.p||{};v.p[j]=k;v.page=Math.floor(j/2);v.budVersion=BUD.version;v.chk=0;v.ok=0;ST(m.id).act[i]=v;save();rerenderAct(m,i,`[data-bu="${i}|${j}|${k}"]`)});
- app.querySelectorAll('[data-buchk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.buchk;const m=M(mid());const v=ST(m.id).act[i];v.budVersion=BUD.version;v.chk=1;const r=BUD.lines.filter((l,j)=>v.p[j]===l[3]).length;v.ok=r===BUD.lines.length?1:0;if(!v.ok)v.page=Math.floor(BUD.lines.findIndex((l,j)=>v.p[j]!==l[3])/2);save();rerenderAct(m,i);document.getElementById('act'+i).querySelector('.budget-result')?.scrollIntoView({block:'nearest'});live(r+' of '+BUD.lines.length+' right')});
+ app.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{const [i,j,k]=b.dataset.bu.split('|').map(Number);const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i]||{};v.p=v.p||{};v.p[j]=k;v.page=Math.floor(j/2);v.budVersion=BUD.version;v.chk=0;v.ok=0;ST(m.id).act[i]=v;save();rerenderAct(m,i,`[data-bu="${i}|${j}|${k}"]`)});
+ app.querySelectorAll('[data-buchk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.buchk;const m=M(mid());resumePractice(m.id);const v=ST(m.id).act[i];v.budVersion=BUD.version;v.chk=1;const r=BUD.lines.filter((l,j)=>v.p[j]===l[3]).length;v.ok=r===BUD.lines.length?1:0;if(!v.ok)v.page=Math.floor(BUD.lines.findIndex((l,j)=>v.p[j]!==l[3])/2);save();rerenderAct(m,i);document.getElementById('act'+i).querySelector('.budget-result')?.scrollIntoView({block:'nearest'});live(r+' of '+BUD.lines.length+' right')});
  app.querySelectorAll('[data-doit]').forEach(b=>b.onclick=()=>{const s=ST(mid());s.doit=s.doit?0:1;save();render()});
- app.querySelectorAll('[data-qz]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.qz.split('|').map(Number);const q=ST(mid()).quiz;q.a=q.a||{};q.a[i]=j;q.index=i;save();const y=window.scrollY;render();window.scrollTo(0,y);document.querySelector(`[data-qz="${i}|${j}"]`)?.focus({preventScroll:true})});
+ app.querySelectorAll('[data-qz]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.qz.split('|').map(Number);const st=ST(mid());delete st.resetQuiz;const q=st.quiz;q.a=q.a||{};q.a[i]=j;q.index=i;save();const y=window.scrollY;render();window.scrollTo(0,y);document.querySelector(`[data-qz="${i}|${j}"]`)?.focus({preventScroll:true})});
  app.querySelectorAll('[data-qsub]').forEach(b=>b.onclick=()=>{const m=M(mid());const q=ST(m.id).quiz;q.sub=1;const r=m.quiz.filter((x,i)=>q.a[i]===x[2]).length;q.best=Math.max(q.best||0,r);if(r>=Math.ceil(m.quiz.length*.8))q.passed=1;save();render();document.querySelector('.score')?.scrollIntoView({block:'center'});live(r+' of '+m.quiz.length+(q.passed?', passed':''))});
  app.querySelectorAll('[data-refl]').forEach(t=>t.oninput=()=>{const m=M(mid());ST(m.id).refl[t.dataset.refl]=t.value;save();const ready=practiceDone(m)&&quizPassed(m)&&reflDone(m);const btn=app.querySelector('[data-finish]');if(!!btn!==ready&&practiceDone(m)&&quizPassed(m)){}});
  app.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>{const m=M(mid());if(!reflDone(m)){const t=document.getElementById('ra');t.focus();t.style.borderColor='var(--bad)';live('Write your reflection first');return}checkDone(m);go('#/m/'+m.id+'/done')});
